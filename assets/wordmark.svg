@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="AITG">
+  <!-- A square box with four letters, turned 45 degrees. -->
+  <g transform="rotate(-45 60 60)">
+    <rect x="22" y="22" width="76" height="76" fill="#003875"/>
+    <rect x="22" y="58" width="76" height="4" fill="#F2AE00"/>
+    <g font-family="IBM Plex Mono, ui-monospace, monospace" font-weight="600" font-size="26" fill="#FFFFFF" text-anchor="middle">
+      <text x="44" y="50">A</text>
+      <text x="76" y="50">I</text>
+      <text x="44" y="90">T</text>
+      <text x="76" y="90">G</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,138 @@
+/* TODO: verify the MSU blue and gold with the MSU brand guide. */
+:root {
+  --blue: #003875;
+  --gold: #F2AE00;
+  --ink: #0f1b2d;
+  --muted: #5a6577;
+  --line: #d9dee7;
+  --bg: #fbfbf8;
+  --panel: #ffffff;
+  --alt: #f1f4f9;
+  --grid: rgba(0, 56, 117, 0.06);
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--sans);
+}
+
+a { color: var(--blue); }
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px clamp(16px, 5vw, 64px);
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-name { font: 600 20px var(--mono); letter-spacing: 0.2em; color: var(--blue); }
+.brand-sub { font-size: 13px; color: var(--muted); }
+
+nav { display: flex; gap: 24px; }
+nav a { font: 400 14px var(--mono); text-decoration: none; color: var(--muted); }
+nav a:hover { color: var(--blue); }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: clamp(48px, 9vw, 120px) clamp(16px, 5vw, 64px);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.kicker { font: 400 14px var(--mono); color: var(--gold); margin: 0 0 12px; filter: brightness(0.85); }
+h1 { font-weight: 300; font-size: clamp(34px, 5vw, 60px); line-height: 1.1; margin: 0 0 20px; color: var(--blue); }
+.lede { font-size: 19px; color: var(--muted); max-width: 40em; margin: 0 0 28px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  font: 600 14px var(--mono);
+  text-decoration: none;
+  padding: 10px 18px;
+  border: 1px solid var(--blue);
+  color: var(--blue);
+  background: var(--panel);
+}
+.btn.primary { background: var(--blue); color: #fff; box-shadow: 4px 4px 0 var(--gold); }
+
+.hero-mark { display: flex; justify-content: center; }
+.hero-mark img { width: min(100%, 340px); height: auto; filter: drop-shadow(0 24px 32px rgba(0, 56, 117, 0.18)); }
+
+.band { padding: clamp(40px, 7vw, 88px) clamp(16px, 5vw, 64px); }
+.band.alt { background: var(--alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+h2 { font-weight: 600; font-size: 28px; margin: 0 0 8px; }
+.idx { font: 400 16px var(--mono); color: var(--gold); filter: brightness(0.85); margin-right: 8px; }
+.section-lede { color: var(--muted); margin: 0 0 32px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+  padding: 24px;
+}
+.card h3 { margin: 4px 0 8px; font-size: 20px; }
+.card p { margin: 0 0 16px; color: var(--muted); }
+.card a { font: 400 14px var(--mono); }
+.tag { font: 400 12px var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--blue) !important; margin: 0 !important; }
+
+.log { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.log li {
+  display: grid;
+  grid-template-columns: 9em 16em 1fr;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.date { font: 400 14px var(--mono); color: var(--muted); }
+.title { font-weight: 600; }
+.note { color: var(--muted); }
+
+.about { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; }
+.about p { margin: 0; max-width: 40em; }
+.people { list-style: none; margin: 0; padding: 0; }
+.people li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.people strong { display: block; }
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 24px clamp(16px, 5vw, 64px);
+  border-top: 3px solid var(--gold);
+  background: var(--blue);
+  color: #fff;
+  font-size: 14px;
+}
+.mono { font-family: var(--mono); }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-mark { order: -1; }
+  .hero-mark img { width: 180px; }
+  .about { grid-template-columns: 1fr; }
+  .log li { grid-template-columns: 1fr; gap: 2px; }
+  nav { gap: 14px; }
+  .brand-sub { display: none; }
+}
