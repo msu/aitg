@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/wordmark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -31,8 +31,8 @@
     <section class="hero">
       <div class="hero-text">
         <p class="kicker">// Montana State University</p>
-        <h1>[Headline: one line on what AITG does]</h1>
-        <p class="lede">[Two sentences: the mission, who it serves, why now.]</p>
+        <h1>Transforming Education @ MSU with AI Tools &amp; Infrastructure</h1>
+        <p class="lede">The AITG is dedicated to building AI tools for MSU students, faculty, and staff. Our tools use the CatTalk LLM infrastructure, ensuring privacy &amp; agentic sovereignty for our community</p>
         <div class="actions">
           <a class="btn primary" href="#work">See the work</a>
           <a class="btn" href="#lab">Lab notes</a>
@@ -45,46 +45,66 @@
 
     <section id="work" class="band">
       <h2><span class="idx">01</span> Work</h2>
-      <p class="section-lede">[One sentence: the tools in use at MSU now.]</p>
+      <p class="section-lede">The CatTalk tools: one agent for the terminal, the desktop, and the phone.</p>
       <div class="cards">
         <article class="card">
+          <div class="art art-term" aria-hidden="true">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <pre>$ catatui
+&gt; fix the failing test
+  read  test/app.test.ts
+  edit  src/app.ts
+  run   npm test   ok</pre>
+            <img src="assets/catchat-logo.svg" alt="">
+          </div>
           <p class="tag">live</p>
           <h3>CatTalk CLI</h3>
-          <p>[Short description.]</p>
+          <p>An AI coding agent in the terminal. It reads code, runs commands, and writes code. It is an extension to the pi agent.</p>
           <a href="https://catatui.cs.montana.edu">catatui.cs.montana.edu</a>
         </article>
         <article class="card">
+          <div class="art art-desk" aria-hidden="true">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <div class="win"><span class="side"></span><span class="main"><b></b><b></b><b class="s"></b></span><span class="panel"></span></div>
+            <img src="assets/catchat-logo.svg" alt="">
+          </div>
           <p class="tag">live</p>
           <h3>CatTalk Desktop</h3>
-          <p>[Short description.]</p>
-          <a href="[link]">[link text]</a>
+          <p>The same agent in a desktop app, with projects, a file panel, a text editor, and previews of Word, Excel, PDF, and PowerPoint files.</p>
+          <a href="https://catatui.cs.montana.edu">catatui.cs.montana.edu</a>
         </article>
         <article class="card">
+          <div class="art art-mob" aria-hidden="true">
+            <div class="phone">
+              <img src="assets/catchat-logo.svg" alt="">
+              <span class="msg you"></span><span class="msg bot"></span><span class="msg you s"></span>
+            </div>
+          </div>
           <p class="tag">in progress</p>
           <h3>CatTalk Mobile</h3>
-          <p>[Short description.]</p>
-          <a href="[link]">[link text]</a>
+          <p>A chat app for the phone with the CatChat models. It comes first as a web app, then in the app stores.</p>
         </article>
       </div>
     </section>
 
     <section id="lab" class="band alt">
       <h2><span class="idx">02</span> Lab</h2>
-      <p class="section-lede">[One sentence: speculative work, no promises.]</p>
+      <p class="section-lede">In addition to producing tools for the MSU community, we are also pursuing more general research in AI tooling.</p>
       <ul class="log">
-        <li><span class="date">[date]</span><span class="title">[Project or note title]</span><span class="note">[One line.]</span></li>
-        <li><span class="date">[date]</span><span class="title">[Project or note title]</span><span class="note">[One line.]</span></li>
-        <li><span class="date">[date]</span><span class="title">[Project or note title]</span><span class="note">[One line.]</span></li>
+        <li><span class="date">2026-11-07</span><span class="title">tau-harness</span><span class="note">An open agent harness on top of pi. An organization adds a pack with its brand, models, sign-in, and policy, and does not change the core. Possibly for adoption by other universities in Montana &amp; beyond.</span></li>
+        <li><span class="date">2026-11-07</span><span class="title">cat-chat-harness</span><span class="note">The MSU pack for tau-harness. It is a possible next base for the CatTalk tools.</span></li>
       </ul>
     </section>
 
     <section id="about" class="band">
       <h2><span class="idx">03</span> About</h2>
       <div class="about">
-        <p>[Paragraph: who we are and how to work with us.]</p>
+        <p>TODO: clean this up</p>
         <ul class="people">
-          <li><strong>[Name]</strong> [Role]</li>
-          <li><strong>[Name]</strong> [Role]</li>
+          <li><strong>Carson Gross</strong> Technical Director <a class="email" href="mailto:carson.gross@montana.edu">carson.gross@montana.edu</a></li>
+          <li><strong>Zach Craven</strong> Researcher <a class="email" href="mailto:zachariah.craven@student.montana.edu">zachariah.craven@student.montana.edu</a></li>
+          <li><strong>Travis Powell</strong> Researcher <a class="email" href="mailto:travispowell@montana.edu">travispowell@montana.edu</a></li>
+          <li><strong>Iliana Castillon</strong> Consulting Faculty <a class="email" href="mailto:iliana.castillon@montana.edu">iliana.castillon@montana.edu</a></li>
         </ul>
       </div>
     </section>

@@ -60,7 +60,7 @@ nav a:hover { color: var(--blue); }
 }
 
 .kicker { font: 400 14px var(--mono); color: var(--gold); margin: 0 0 12px; filter: brightness(0.85); }
-h1 { font-weight: 300; font-size: clamp(34px, 5vw, 60px); line-height: 1.1; margin: 0 0 20px; color: var(--blue); }
+h1 { font-weight: 700; font-size: clamp(34px, 5vw, 60px); line-height: 1.1; margin: 0 0 20px; color: var(--blue); }
 .lede { font-size: 19px; color: var(--muted); max-width: 40em; margin: 0 0 28px; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -94,7 +94,7 @@ h2 { font-weight: 600; font-size: 28px; margin: 0 0 8px; }
 .card h3 { margin: 4px 0 8px; font-size: 20px; }
 .card p { margin: 0 0 16px; color: var(--muted); }
 .card a { font: 400 14px var(--mono); }
-.tag { font: 400 12px var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--blue) !important; margin: 0 !important; }
+.tag { font: 400 12px var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--blue) !important; margin: 0; }
 
 .log { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .log li {
@@ -136,3 +136,38 @@ h2 { font-weight: 600; font-size: 28px; margin: 0 0 8px; }
   nav { gap: 14px; }
   .brand-sub { display: none; }
 }
+
+/* Card art: the CatChat logo on a terminal, a desktop, and a phone. */
+.card { padding: 0; overflow: hidden; }
+.card > :not(.art) { margin-left: 24px; margin-right: 24px; }
+.card > .tag { margin: 20px 24px 0; }
+.card > a { display: inline-block; margin-bottom: 24px; }
+.card > p:last-child { margin-bottom: 24px; }
+.art { position: relative; height: 180px; overflow: hidden; border-bottom: 1px solid var(--line); }
+.art img { position: absolute; width: 76px; height: 76px; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25)); }
+.bar { display: flex; gap: 6px; padding: 10px 12px; }
+.bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.35); }
+
+.art-term { background: #0d1726; }
+.art-term pre { margin: 0; padding: 2px 16px; font: 400 12px/1.6 var(--mono); color: #9fb4d0; }
+.art-term img { right: 18px; bottom: 18px; }
+
+.art-desk { background: linear-gradient(135deg, #dfe7f2, #f7f3e6); }
+.art-desk .bar { background: #c9d4e4; }
+.art-desk .bar i { background: #fff; }
+.art-desk .win { display: flex; gap: 10px; height: 130px; padding: 12px; }
+.art-desk .side { width: 18%; background: rgba(0, 56, 117, 0.14); }
+.art-desk .main { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.art-desk .main b { height: 14px; background: rgba(0, 56, 117, 0.12); }
+.art-desk .main b.s { width: 60%; }
+.art-desk .panel { width: 26%; background: rgba(242, 174, 0, 0.22); }
+.art-desk img { left: calc(50% - 38px); top: 58px; }
+
+.art-mob { background: radial-gradient(circle at 30% 20%, #2a4f86, #0d1f3d); display: flex; justify-content: center; align-items: flex-end; }
+.art-mob .phone { position: relative; width: 104px; height: 160px; background: #f4f6fa; border: 6px solid #0b1424; border-bottom: 0; border-radius: 18px 18px 0 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 10px; }
+.art-mob .phone img { position: static; width: 40px; height: 40px; filter: none; }
+.art-mob .msg { height: 12px; border-radius: 6px; }
+.art-mob .msg.you { align-self: flex-end; width: 60%; margin-right: 8px; background: var(--blue); }
+.art-mob .msg.bot { align-self: flex-start; width: 70%; margin-left: 8px; background: #d9dee7; }
+.art-mob .msg.s { width: 40%; }
+.people .email { display: block; font: 400 13px var(--mono); }
