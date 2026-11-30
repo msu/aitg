@@ -179,8 +179,8 @@ h2 { font-weight: 600; font-size: 28px; margin: 0 0 8px; }
 h1 .gold { color: var(--gold); }
 
 /* The hero logo floats slightly. */
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-.hero-mark img { animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -12px, 0); } }
+.hero-mark img { animation: float 3s cubic-bezier(0.45, 0, 0.55, 1) infinite; will-change: transform; backface-visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .hero-mark img { animation: none; } }
 
 /* A soft shadow on the ground under the floating logo. It shrinks when the logo goes up. */
@@ -192,7 +192,8 @@ h1 .gold { color: var(--gold); }
   margin-top: -6px;
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(0, 56, 117, 0.28), transparent);
-  animation: shadow 4s ease-in-out infinite;
+  animation: shadow 3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform, opacity;
 }
-@keyframes shadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(0.82); opacity: 0.6; } }
+@keyframes shadow { 0%, 100% { transform: scale3d(1, 1, 1); opacity: 1; } 50% { transform: scale3d(0.82, 1, 1); opacity: 0.6; } }
 @media (prefers-reduced-motion: reduce) { .hero-mark::after { animation: none; } }
