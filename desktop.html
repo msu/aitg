@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CatTalk Desktop - AITG</title>
+  <meta name="description" content="CatTalk Desktop: a vision for an AI-first front door to Montana State.">
+  <link rel="icon" href="assets/wordmark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#003875">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AITG">
+  <meta property="og:title" content="CatTalk Desktop - AITG">
+  <meta property="og:description" content="A vision for an AI-first front door to Montana State.">
+  <meta property="og:url" content="https://msu.github.io/aitg/desktop.html">
+  <meta property="og:image" content="https://msu.github.io/aitg/assets/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="desktop.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">
+      <img src="assets/wordmark.svg" alt="" width="44" height="44">
+      <span class="brand-text">
+        <span class="brand-name">AITG</span>
+        <span class="brand-sub">AI Transformation Group</span>
+      </span>
+    </a>
+    <nav>
+      <a href="./#work">Work</a>
+      <a href="./#lab">Lab</a>
+      <a href="./#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="m-hero d-hero">
+      <div class="m-hero-text">
+        <p class="kicker">// Vision &middot; demo mode</p>
+        <h1>CatTalk <span class="gold">Desktop</span></h1>
+        <p class="lede">An AI-first front door to Montana State. One app for classes, grades, advising, and projects, with an agent that can read, write, and run code.</p>
+        <p class="note">CatTalk Desktop ships today as an AI coding agent. The student features on this page run in demo mode with mock data.</p>
+      </div>
+      <figure class="window">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <img src="assets/desktop-screen-shots/02-classes.jpg" alt="The Classes view: four classes with grades and the work due in the next two weeks" loading="lazy">
+      </figure>
+    </section>
+
+    <section class="band">
+      <div class="feature">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <img src="assets/desktop-screen-shots/01-advising.jpg" alt="Advising: the advising tasks and a plan for Spring 2027 sent to the advisor" loading="lazy">
+        </figure>
+        <div class="feature-text">
+          <p class="idx-label">01</p>
+          <h2>An advisor that knows your degree</h2>
+          <p>The agent reads the transcript, the degree requirements, and next term's sections. It builds a plan with the student, and the student sends the plan to the advisor from a card in the chat.</p>
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <img src="assets/desktop-screen-shots/02-classes.jpg" alt="The Classes view: four classes with grades and the work due in the next two weeks" loading="lazy">
+        </figure>
+        <div class="feature-text">
+          <p class="idx-label">02</p>
+          <h2>All your classes in one place</h2>
+          <p>Each class shows the grade so far and the next work due. The start screen shows the work due in the next two weeks and the next term date, such as the last day to withdraw.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <img src="assets/desktop-screen-shots/03-class-chat.jpg" alt="A CSCI 305 class chat: an explanation from the lecture notes and a practice quiz" loading="lazy">
+        </figure>
+        <div class="feature-text">
+          <p class="idx-label">03</p>
+          <h2>A study helper for each class</h2>
+          <p>Each class has its own chat. The helper uses the syllabus and the lecture notes, and it follows the class policy on AI use. It explains, gives hints, and makes practice quizzes in the chat. It does not write graded work.</p>
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <img src="assets/desktop-screen-shots/04-account.jpg" alt="The account panel: the advisor, department chair, dean, university events, and the account balance" loading="lazy">
+        </figure>
+        <div class="feature-text">
+          <p class="idx-label">04</p>
+          <h2>Your people and your university</h2>
+          <p>One panel shows the student's advisor, department chair, and dean with office hours, the account balance, and university events.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="band alt">
+      <h2>Under the hood</h2>
+      <p class="section-lede">The same agent powers CatTalk CLI and CatTalk Desktop.</p>
+      <div class="grid-4">
+        <article class="cap"><h3>MSU's own models</h3><p>Open-weight models on CatChat, MSU's AI infrastructure.</p></article>
+        <article class="cap"><h3>Real work on real files</h3><p>The agent reads and writes PDF, Word, Excel, and PowerPoint files, and the app previews them.</p></article>
+        <article class="cap"><h3>Every change, reversible</h3><p>Each change shows in the side panel. The student can revert any block, and Undo rolls back a whole turn.</p></article>
+        <article class="cap"><h3>More than text</h3><p>Quizzes, charts, tables, forms, and small interactive pages appear in the chat.</p></article>
+        <article class="cap"><h3>Accessible documents</h3><p>Right-click a folder to audit its PDF, Word, and HTML files. The agent fixes the problems.</p></article>
+        <article class="cap"><h3>Safe by default</h3><p>A sandbox keeps the agent in the project folder. Auto mode asks only when an action can do damage.</p></article>
+        <article class="cap"><h3>Git built in</h3><p>Get a project from GitHub, see the changes, and commit, with no git install.</p></article>
+        <article class="cap"><h3>Nothing to install</h3><p>Students do not install Python, Node, or Git. The app brings what it needs.</p></article>
+      </div>
+    </section>
+
+    <section class="band m-cta">
+      <h2>Part of the CatTalk family</h2>
+      <p>CatTalk Desktop joins CatTalk CLI and CatTalk Mobile. All three use the CatChat models.</p>
+      <a class="btn primary" href="./#work">See all the work</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>AITG &middot; Montana State University</span>
+    <a class="mono" href="mailto:carson.gross@montana.edu">carson.gross@montana.edu</a>
+  </footer>
+</body>
+</html>
