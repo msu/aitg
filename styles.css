@@ -197,3 +197,6 @@ h1 .gold { color: var(--gold); }
 }
 @keyframes shadow { 0%, 100% { transform: scale3d(1, 1, 1); opacity: 1; } 50% { transform: scale3d(0.82, 1, 1); opacity: 0.6; } }
 @media (prefers-reduced-motion: reduce) { .hero-mark::after { animation: none; } }
+
+/* Two plain bands in a row have the same background: one gap between them, not two. */
+.band:not(.alt) + .band:not(.alt) { padding-top: 0; }
