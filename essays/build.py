@@ -8,7 +8,7 @@ import html, re, subprocess, sys, pathlib
 
 HTMX = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "~/Projects/bigskysoftware/htmx").expanduser()
 OUT = pathlib.Path(__file__).resolve().parent
-ESSAYS = ["universities-and-ai", "yes-and", "code-is-cheap", "working-with-ai", "markdown-in-src"]
+ESSAYS = ["universities-and-ai", "yes-and"]
 
 def source(slug):
     return subprocess.run(["git", "-C", str(HTMX), "show", f"origin/master:www/content/essays/{slug}.md"],
