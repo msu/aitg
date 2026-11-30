@@ -1,0 +1,87 @@
+/* One US Letter page. The sheet has a fixed size, and print uses the same size. */
+@page { size: letter portrait; margin: 0; }
+/* Fonts: Inter for the text, Source Serif 4 for the hero and the column titles. */
+:root { --blue: #0a2463; --gold: #d4a017; --ink: #1c2330; --muted: #5a6475; --line: #d9dee7; --tint: #f3f6fb;
+        --sans: "Inter", "Helvetica Neue", Arial, sans-serif; --serif: "Source Serif 4", Georgia, serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #e6e8ec; }
+body { font-family: var(--sans); color: var(--ink); font-size: 11pt; line-height: 1.4;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet { width: 8.5in; height: 11in; margin: .4in auto; background: #fff; overflow: hidden; display: flex; flex-direction: column;
+         box-shadow: 0 2px 14px rgba(0,0,0,.18); }
+/* Office printers cannot print to the edge of the paper. So the print makes the sheet 93% of its size,
+   with a white margin of approximately 0.3 in. With #bleed in the URL, the print fills the paper (for a print shop). */
+@media print { html, body { background: #fff; } .sheet { margin: 0; box-shadow: none; }
+               html:not(.bleed) .sheet { zoom: .929; margin: .32in auto 0; } }
+
+/* The title bar has a fixed height, so a larger logo or title does not make it taller. */
+header { background: var(--blue); color: #fff; height: 1.45in; padding: 0 .55in; display: flex; align-items: center; gap: .3in; border-bottom: 5px solid var(--gold); }
+header img { width: 1.25in; height: auto; flex: none; }
+header h1 { font-size: 40pt; font-weight: 800; letter-spacing: -.5pt; line-height: 1; }
+header h1 span { color: var(--gold); }
+header p { margin-top: .08in; font-size: 15pt; line-height: 1.3; color: #dfe7f7; }
+
+/* space-between puts the same space between the blocks. */
+main { flex: 1; padding: .2in .55in .16in; display: flex; flex-direction: column; justify-content: space-between; gap: .14in; }
+h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 1.2pt; color: var(--blue); margin-bottom: .06in; }
+.what { display: flex; flex-direction: column; gap: .16in; }
+.text { font-size: 11pt; line-height: 1.45; }
+.hero { font-family: var(--serif); font-size: 22pt; line-height: 1.15; font-weight: 600; font-style: italic; color: var(--blue); margin-bottom: .1in; text-align: center; }
+.hero em { font-style: normal; }
+/* Thin italics print light, so the italics are bold. */
+.hero { font-weight: 700; }
+em { font-weight: 600; }
+.what p + p { margin-top: .07in; }
+.facts, .facts ul { list-style: none; }
+.facts li { padding-left: .15in; position: relative; }
+.facts li + li { margin-top: .05in; }
+.facts li::before { content: ""; position: absolute; left: 0; top: .5em; width: 5px; height: 5px; background: var(--gold); }
+/* The screenshot is centered. Callouts sit in a column at each side, with a line to the target point. */
+.what h2 { text-align: center; margin-top: -.07in; margin-bottom: -.04in; font-family: var(--serif); font-size: 15pt; font-weight: 600; text-transform: none; letter-spacing: 0; line-height: 1.15; }
+.pillars { margin-top: 0; }
+/* A darker gold, for more contrast on white. The callout lines use the same color. */
+.gold { color: #c48f00; }
+.shot { --col: 1.25in; --gap: .2in; --img: 4.5in; --ratio: .728; position: relative;
+        width: calc(2 * var(--col) + 2 * var(--gap) + var(--img)); margin: 0 auto; }
+.shot figure, .shot > p { width: var(--img); margin: 0 auto; }
+.shot img { display: block; width: 100%; height: auto; filter: drop-shadow(0 1px 5px rgba(0,0,0,.25)); }
+.shot figcaption { font-size: 8.5pt; color: var(--muted); margin-top: .05in; text-align: center; }
+/* --ty is the text height. --dy is the drop from the text to the target, for a line with a 90 degree turn. */
+.callout { --h: calc(var(--img) * var(--ratio)); --dy: calc(var(--h) * (var(--y) - var(--ty)) / 100);
+           position: absolute; top: calc(var(--h) * var(--ty) / 100); width: var(--col);
+           transform: translateY(-50%); font-size: 9.5pt; line-height: 1.25; color: var(--ink); }
+/* The padding puts a space between the text and the start of the line. */
+.callout.left { left: 0; text-align: right; padding-right: .08in; }
+.callout.right { right: 0; padding-left: .08in; }
+/* The lines have a white edge, so they show on dark and light parts of the screenshot.
+   .lines holds the two line parts. Its filter draws one edge around both, so no edge crosses the turn. */
+.callout { --lw: 2.5px; --lc: #c48f00; --dot: 9px; }
+.callout .lines { position: absolute; inset: 0; filter: drop-shadow(1px 0 #fff) drop-shadow(-1px 0 #fff) drop-shadow(0 1px #fff) drop-shadow(0 -1px #fff); }
+.callout .lines::before { content: ""; position: absolute; top: 50%; height: 0; margin-top: calc(var(--lw) / -2); border-top: var(--lw) solid var(--lc); }
+.callout.left .lines::before { left: 100%; width: calc(var(--gap) + var(--img) * var(--x) / 100); }
+.callout.right .lines::before { right: 100%; width: calc(var(--gap) + var(--img) * (100 - var(--x)) / 100); }
+.callout .lines::after { content: ""; position: absolute; top: calc(50% + min(0px, var(--dy)) - var(--lw) / 2); height: calc(max(var(--dy), -1 * var(--dy)) + var(--lw)); width: 0; border-left: var(--lw) solid var(--lc); }
+.callout.left .lines::after { left: calc(100% + var(--gap) + var(--img) * var(--x) / 100 - var(--lw) / 2); }
+.callout.right .lines::after { right: calc(100% + var(--gap) + var(--img) * (100 - var(--x)) / 100 - var(--lw) / 2); }
+.callout::before { content: ""; position: absolute; top: calc(50% + var(--dy)); width: var(--dot); height: var(--dot); margin-top: calc(var(--dot) / -2); border-radius: 50%; background: var(--lc); z-index: 1; }
+.callout.left::before { left: calc(100% + var(--gap) + var(--img) * var(--x) / 100 - var(--dot) / 2); }
+.callout.right::before { right: calc(100% + var(--gap) + var(--img) * (100 - var(--x)) / 100 - var(--dot) / 2); }
+.pillar h3 { text-align: center; }
+
+.pillars { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .16in .28in; font-size: 9.5pt; line-height: 1.35; }
+.pillar { border-top: 2px solid var(--blue); padding-top: .08in; }
+.pillar h3 { font-family: var(--serif); font-size: 13.5pt; font-weight: 600; color: var(--blue); margin-bottom: .06in; line-height: 1.15; }
+.pillar ul { list-style: none; }
+.pillar li { padding-left: .15in; position: relative; }
+.pillar li + li { margin-top: .05in; }
+.pillar li::before { content: ""; position: absolute; left: 0; top: .5em; width: 5px; height: 5px; background: var(--gold); }
+
+/* The ask: rounded, a blue gradient, a gold bar at the left, and a gold rule after the label. */
+.why { background: linear-gradient(120deg, var(--blue) 0%, #163a86 100%); color: #fff; padding: .18in .28in .18in .24in;
+       display: grid; grid-template-columns: auto 1fr; gap: .22in; align-items: center; font-size: 10.5pt;
+       border-radius: .14in; border-left: 7px solid var(--gold); }
+.why > p:first-child { align-self: stretch; display: flex; align-items: center; padding-right: .22in; border-right: 1.5px solid rgba(212,160,23,.55); }
+.why strong { font-family: var(--serif); font-size: 17pt; color: var(--gold); line-height: 1.05; }
+
+footer { padding: .1in 0 .18in; font-size: 8.5pt; color: var(--muted); display: flex; justify-content: space-between; border-top: 1px solid var(--line); margin: 0 .55in; }
+.why a { color: var(--gold); }
