@@ -208,11 +208,14 @@ h1 .gold { color: var(--gold); }
   width: 20px;
   background: #1b1c20;
   overflow: hidden;
-  --cell-on: #00ff41;
-  --cell-hot: #b9ffcb;
-  --cell-off: rgba(255, 255, 255, 0.07);
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), 10px);
+  grid-auto-rows: 10px;
+  align-content: start;
 }
-.compute-strip canvas { display: block; }
+.compute-strip i { margin: 1px; border-radius: 1px; background: rgba(255, 255, 255, 0.07); }
+.compute-strip i.is-on { background: #00ff41; }
+.compute-strip i.is-hot { background: #b9ffcb; }
 @media (max-width: 760px) {
   .hero { padding-left: 36px; }
 }
