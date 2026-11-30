@@ -197,3 +197,22 @@ h1 .gold { color: var(--gold); }
 }
 @keyframes shadow { 0%, 100% { transform: scale3d(1, 1, 1); opacity: 1; } 50% { transform: scale3d(0.82, 1, 1); opacity: 0.6; } }
 @media (prefers-reduced-motion: reduce) { .hero-mark::after { animation: none; } }
+
+/* The compute strip at the left edge of the hero (compute.js): 2 cells wide, like the Mr Klanky compute band. */
+.hero { position: relative; }
+.compute-strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  background: #1b1c20;
+  overflow: hidden;
+  --cell-on: #00ff41;
+  --cell-hot: #b9ffcb;
+  --cell-off: rgba(255, 255, 255, 0.07);
+}
+.compute-strip canvas { display: block; }
+@media (max-width: 760px) {
+  .hero { padding-left: 36px; }
+}
