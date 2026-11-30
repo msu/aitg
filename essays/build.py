@@ -51,8 +51,8 @@ HEAD = """<!doctype html>
   <meta property="og:site_name" content="AITG">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
-  <meta property="og:url" content="https://msu.github.io/aitg/essays/{page}">
-  <meta property="og:image" content="https://msu.github.io/aitg/assets/social.png">
+  <meta property="og:url" content="https://aitg.cs.montana.edu/essays/{page}">
+  <meta property="og:image" content="https://aitg.cs.montana.edu/assets/social.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,7 +107,7 @@ for slug in ESSAYS:
 rows.sort(reverse=True)
 items = "\n".join(f"""      <li><a href="{s}.html"><span class="date">{d}</span><span class="title">{html.escape(t)}</span><span class="note">{html.escape(desc)}</span></a></li>""" for d, s, t, desc in rows)
 index = HEAD.format(title="Essays", desc="Essays by Carson Gross on AI, software, and the university.",
-                    canonical="https://msu.github.io/aitg/essays/", page="") + f"""
+                    canonical="https://aitg.cs.montana.edu/essays/", page="") + f"""
   <main class="band essays-index">
     <h2><span class="idx">//</span> Essays</h2>
     <p class="section-lede">Essays on AI, software, and the university, by Carson Gross. First published on <a href="https://htmx.org/essays/">htmx.org</a>.</p>

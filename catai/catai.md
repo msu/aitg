@@ -61,5 +61,5 @@ AI has transformed how people _consume_ information, soon it will transform how 
 ::: why
 **About <br/> AITG**
 
-The AI Transformation Group (AITG) at Montana State builds CatAI & related technologies for students, faculty & staff. We are also teachers, so the tools we build serve students first. Learn more at [msu.github.io/aitg](https://msu.github.io/aitg/).
+The AI Transformation Group (AITG) at Montana State builds CatAI & related technologies for students, faculty & staff. We are also teachers, so the tools we build serve students first. Learn more at [aitg.cs.montana.edu](https://aitg.cs.montana.edu/).
 :::
