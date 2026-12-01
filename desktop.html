@@ -32,7 +32,8 @@
         <span class="brand-sub">AI Transformation Group</span>
       </span>
     </a>
-    <nav>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><i></i><i></i><i></i></button>
+    <nav onclick="this.parentNode.classList.remove('open')">
       <a href="./#work">Work</a>
       <a href="stories/">Stories</a>
       <a href="./#lab">Lab</a>
