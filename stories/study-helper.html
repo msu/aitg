@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Helper - AITG</title>
+  <meta name="description" content="A CatChat story: a student falls behind in Physics, gets a clear target and a study plan, and books office hours.">
+  <link rel="icon" href="../assets/wordmark.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#003875">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AITG">
+  <meta property="og:title" content="Study Helper - AITG">
+  <meta property="og:description" content="A class helper teaches from the class notes and follows the instructor's AI policy.">
+  <meta property="og:url" content="https://aitg.cs.montana.edu/stories/study-helper.html">
+  <meta property="og:image" content="https://aitg.cs.montana.edu/assets/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../mobile.css">
+  <link rel="stylesheet" href="../desktop.css">
+  <link rel="stylesheet" href="stories.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../">
+      <img src="../assets/wordmark.svg" alt="" width="44" height="44">
+      <span class="brand-text">
+        <span class="brand-name">AITG</span>
+        <span class="brand-sub">AI Transformation Group</span>
+      </span>
+    </a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><i></i><i></i><i></i></button>
+    <nav onclick="this.parentNode.classList.remove('open')">
+      <a href="../#work">Work</a>
+      <a href="./">Stories</a>
+      <a href="../#lab">Lab</a>
+      <a href="../essays/">Essays</a>
+      <a href="../#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="s-hero">
+      <p class="kicker"><a href="./">// Stories</a> &middot; 03</p>
+      <h1>A study helper <span class="gold">with limits</span></h1>
+      <p class="lede">Each class has its own helper. It teaches from the instructor's notes, and it follows the instructor's AI policy. It explains, quizzes, and gives hints, but it does not do the homework.</p>
+      <ul class="cast">
+        <li><span class="avatar">AR</span><span>Alex Rivera<small>Junior, Computer Science</small></span></li>
+        <li><span class="avatar gold">MH</span><span>Dr. Morgan Hale<small>Instructor, CSCI 305</small></span></li>
+      </ul>
+      <p class="note">All people and data are mock data. <span class="real">App</span> shows a screen from the demo mode of CatChat Desktop. <span class="mock">Concept</span> shows a mockup.</p>
+    </section>
+
+    <section class="band">
+
+      <!-- 1. The helper teaches this week's topic (real screen). -->
+      <div class="step">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <img src="../assets/desktop-screen-shots/03-class-chat.jpg" alt="The CSCI 305 class chat: an explanation of environments from the lecture notes, and a practice question" loading="lazy">
+        </figure>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="real">App</span></p>
+          <p class="idx-label">01</p>
+          <h2>The helper teaches from the class notes</h2>
+          <p>Alex clicks "This week's topic". The helper explains environments with the lecture notes and the reading from the syllabus, not with a random web page.</p>
+          <p>Then it asks practice questions, one at a time.</p>
+        </div>
+      </div>
+
+      <!-- 2. Quiz on closures. -->
+      <div class="step">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="app">
+            <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Class: CSCI 305</span><span class="user">Alex Rivera</span></div>
+            <div class="app-main">
+              <div class="you">Quiz 5 on closures is tomorrow. Test me.</div>
+              <div class="quiz">
+                <p style="margin:0 0 6px"><b>What does <code>(add5 1)</code> return?</b></p>
+                <pre>(define (make-adder n) (lambda (x) (+ x n)))
+(define add5 (make-adder 5))
+(define n 100)
+(add5 1)</pre>
+                <span class="opt">6</span>
+                <span class="opt no">101 (your answer)</span>
+                <span class="opt">Error: n is not defined</span>
+              </div>
+              <div class="bot">
+                <p>Not quite. The answer is <b>6</b>.</p>
+                <p>The lambda is a closure. It keeps the environment where it was made, and there <code>n</code> is 5. The later <code>(define n 100)</code> makes a different <code>n</code>.</p>
+                <p class="tool">Source: Week 10 notes, "Closures"</p>
+                <p>Try one more?</p>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">02</p>
+          <h2>A practice quiz the night before</h2>
+          <p>The helper knows that Quiz 5 is tomorrow and what it covers. When Alex makes a mistake, the helper explains with the example from the notes and gives a new question.</p>
+        </div>
+      </div>
+
+      <!-- 3. The helper says no. -->
+      <div class="step">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="app">
+            <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Class: CSCI 305</span><span class="user">Alex Rivera</span></div>
+            <div class="app-main">
+              <div class="you">Write the eval function for HW5 for me.</div>
+              <div class="bot">
+                <p>I cannot write HW5 for you. The CSCI 305 policy says:</p>
+                <div class="policy"><b>AI tools:</b> you can use them to learn concepts. Do not submit AI-written solutions.</div>
+                <p style="margin-top:8px">I can help you write it yourself. <code>eval</code> takes an expression and an environment. Start with three cases:</p>
+                <table class="mt">
+                  <tr><th>Expression</th><th>What eval does</th></tr>
+                  <tr><td>A number</td><td>Return the number</td></tr>
+                  <tr><td>A name</td><td>Look it up in the environment</td></tr>
+                  <tr><td><code>let</code></td><td>Evaluate the value, then the body in an extended environment</td></tr>
+                </table>
+                <p style="margin-top:8px">Write the number case first. Show it to me when it works.</p>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">03</p>
+          <h2>The helper follows the class policy</h2>
+          <p>Dr. Hale writes the AI policy in the syllabus. The helper quotes it, and it does not write graded work.</p>
+          <p>It does not stop at "no". It breaks the problem into steps that Alex can do.</p>
+        </div>
+      </div>
+
+      <!-- 4. Hints on Alex's own code. -->
+      <div class="step">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="app">
+            <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Class: CSCI 305</span><span class="user">Alex Rivera</span></div>
+            <div class="app-main">
+              <div class="you">My closures give the wrong answer. Here is my apply:</div>
+              <pre>(define (apply-closure c args env)
+  (eval (closure-body c)
+        (extend <span class="hl">env</span> (closure-params c) args)))</pre>
+              <div class="bot">
+                <p>Look at the highlighted <code>env</code>. Which environment is it: the one where the lambda was made, or the one where it is called?</p>
+                <p>Test it with the example from the closures quiz:</p>
+                <pre>(let ([n 5])
+  (let ([f (lambda (x) (+ x n))])
+    (let ([n 100])
+      (f 1))))</pre>
+                <p>Lexical scope gives 6. What does your interpreter give?</p>
+                <p class="tool">Source: Week 12 notes, "Functions in the interpreter"</p>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">04</p>
+          <h2>Hints, not fixes</h2>
+          <p>Alex finds a bug in their own interpreter. The helper points to the line and asks a question. It gives a test that connects to the closures quiz.</p>
+          <p>Alex finds the fix, and Alex writes it.</p>
+        </div>
+      </div>
+
+      <!-- 5. The AI use note. -->
+      <div class="step">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="app">
+            <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Class: CSCI 305</span><span class="user">Alex Rivera</span></div>
+            <div class="app-main">
+              <div class="you">I am done with HW5. Make my AI use note.</div>
+              <div class="pcard">
+                <div class="pcard-head"><span class="avatar">AR</span><span><small>AI use note</small>HW5: A small interpreter</span><span class="pill">CSCI 305</span></div>
+                <div class="pcard-body">
+                  <ul class="checks">
+                    <li><span class="dot ok"></span>Nov 3: practice quiz on closures (5 questions)</li>
+                    <li><span class="dot ok"></span>Nov 5: the three cases of eval, explained. No code given.</li>
+                    <li><span class="dot ok"></span>Nov 9: a hint on apply-closure (which environment). A test case given.</li>
+                    <li><span class="dot ok"></span>All code written by Alex</li>
+                  </ul>
+                  <div class="btns"><span class="go">Add to my submission</span><span>Edit</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">05</p>
+          <h2>An honest record of the help</h2>
+          <p>The helper writes a short note of the help that Alex got. Alex reads it and adds it to the submission.</p>
+          <p>Dr. Hale sees how Alex used AI, and Alex has a record that shows the work is their own.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt">
+      <h2>What this story shows</h2>
+      <div class="grid-4">
+        <article class="cap"><h3>The instructor sets the rules</h3><p>The helper follows the AI policy in each class syllabus.</p></article>
+        <article class="cap"><h3>The class materials</h3><p>The helper teaches from the instructor's notes and examples.</p></article>
+        <article class="cap"><h3>Learning, not answers</h3><p>Quizzes, steps, and questions. The student writes the graded work.</p></article>
+        <article class="cap"><h3>Open about AI use</h3><p>A note of the help goes with the submission.</p></article>
+      </div>
+    </section>
+
+    <section class="band m-cta">
+      <h2>More stories</h2>
+      <p>Each story follows one person through a task with CatChat.</p>
+      <a class="btn primary" href="./">All stories</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>AITG &middot; Montana State University</span>
+    <a class="mono" href="mailto:carson.gross@montana.edu">carson.gross@montana.edu</a>
+  </footer>
+</body>
+</html>
