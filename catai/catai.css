@@ -85,3 +85,26 @@ em { font-weight: 600; }
 
 footer { padding: .1in 0 .18in; font-size: 8.5pt; color: var(--muted); display: flex; justify-content: space-between; border-top: 1px solid var(--line); margin: 0 .55in; }
 .why a { color: var(--gold); }
+
+/* Phones and narrow windows: the sheet flows as a normal page. Print does not use these rules. */
+@media screen and (max-width: 860px) {
+  html, body { background: #fff; }
+  .sheet { width: auto; height: auto; margin: 0; box-shadow: none; overflow: visible; }
+  header { height: auto; padding: 20px 16px; flex-wrap: wrap; gap: 14px; }
+  header img { width: 72px; }
+  header h1 { font-size: 32px; }
+  header p { font-size: 16px; }
+  main { padding: 16px; gap: 20px; }
+  .hero { font-size: 24px; }
+  .shot { width: auto; }
+  .shot figure, .shot > p { width: 100%; }
+  /* The callouts become a list under the screenshot. */
+  .callout { position: relative; top: auto; transform: none; width: auto; text-align: left !important; padding: 4px 0 4px 18px !important; font-size: 15px; }
+  .callout .lines { display: none; }
+  .callout::before { left: 0 !important; right: auto !important; top: .85em; }
+  .pillars { grid-template-columns: 1fr; font-size: 15px; gap: 20px; }
+  .pillar h3 { font-size: 20px; }
+  .why { grid-template-columns: 1fr; font-size: 15px; }
+  .why > p:first-child { border-right: 0; padding-right: 0; }
+  footer { margin: 0 16px; flex-wrap: wrap; gap: 6px; }
+}

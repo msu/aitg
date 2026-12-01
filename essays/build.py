@@ -71,6 +71,7 @@ HEAD = """<!doctype html>
     </a>
     <nav>
       <a href="../#work">Work</a>
+      <a href="../stories/">Stories</a>
       <a href="../#lab">Lab</a>
       <a href="./">Essays</a>
       <a href="../#about">About</a>

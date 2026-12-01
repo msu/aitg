@@ -135,7 +135,8 @@ h2 { font-weight: 600; font-size: 28px; margin: 0 0 8px; }
   .hero-mark img { width: min(90vw, 360px); }
   .about { grid-template-columns: 1fr; }
   .log li { grid-template-columns: 1fr; gap: 2px; }
-  nav { gap: 14px; }
+  .top { flex-wrap: wrap; row-gap: 10px; padding-top: 12px; padding-bottom: 10px; }
+  nav { width: 100%; justify-content: space-between; gap: 8px; }
   .brand-sub { display: none; }
 }
 
