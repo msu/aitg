@@ -99,3 +99,17 @@
 }
 
 .s-hero + .band { padding-top: 16px; }
+
+/* A table in an agent answer. */
+.app .mt { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+.app .mt th, .app .mt td { border: 1px solid #d9dde3; padding: 4px 8px; text-align: left; }
+.app .mt th { background: #f2f4f7; font-weight: 600; }
+.app .mt td.n, .app .mt th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.app .mt tr.hl td { background: #fff9e8; }
+.app .tool { font: 400 11px var(--mono); color: #6a7383; }
+.app .tool b { color: #1d6b33; font-weight: 600; }
+.app h4 { margin: 4px 0; font-size: 14px; color: var(--blue); }
+.app .late { color: #b3261e; font-weight: 600; }
+.app-side .item .g { float: right; font: 600 11px var(--sans); background: #e4ebf5; color: var(--blue); border-radius: 8px; padding: 0 6px; }
+.app-side .item .due { display: block; color: #8a6400; font-weight: 600; font-size: 11px; }
+.app-side .item .due.late { color: #b3261e; }

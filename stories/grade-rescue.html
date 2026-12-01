@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grade Rescue - AITG</title>
+  <meta name="description" content="A CatChat story: a student falls behind in Physics, gets a clear target and a study plan, and books office hours.">
+  <link rel="icon" href="../assets/wordmark.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#003875">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AITG">
+  <meta property="og:title" content="Grade Rescue - AITG">
+  <meta property="og:description" content="A student falls behind in Physics, gets a clear target and a study plan, and books office hours.">
+  <meta property="og:url" content="https://aitg.cs.montana.edu/stories/grade-rescue.html">
+  <meta property="og:image" content="https://aitg.cs.montana.edu/assets/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../mobile.css">
+  <link rel="stylesheet" href="../desktop.css">
+  <link rel="stylesheet" href="stories.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../">
+      <img src="../assets/wordmark.svg" alt="" width="44" height="44">
+      <span class="brand-text">
+        <span class="brand-name">AITG</span>
+        <span class="brand-sub">AI Transformation Group</span>
+      </span>
+    </a>
+    <nav>
+      <a href="../#work">Work</a>
+      <a href="./">Stories</a>
+      <a href="../#lab">Lab</a>
+      <a href="../essays/">Essays</a>
+      <a href="../#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="s-hero">
+      <p class="kicker"><a href="./">// Stories</a> &middot; 02</p>
+      <h1>Grade <span class="gold">rescue</span></h1>
+      <p class="lede">A student falls behind in Physics. CatChat finds the problem, shows the scores that the student needs, makes a study plan, and books office hours with the instructor.</p>
+      <ul class="cast">
+        <li><span class="avatar">AR</span><span>Alex Rivera<small>Junior, Computer Science</small></span></li>
+        <li><span class="avatar gold">CW</span><span>Dr. Chen Wu<small>Instructor, PHSX 222</small></span></li>
+      </ul>
+      <p class="note">All people and data are mock data. All screens are <span class="mock">Concept</span> mockups. The class data comes from the demo mode of CatChat Desktop.</p>
+    </section>
+
+    <section class="band">
+
+      <!-- 1. Which class needs attention. -->
+      <div class="step">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="app">
+            <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Classes</span><span class="user">Alex Rivera</span></div>
+            <div class="app-body">
+              <div class="app-side">
+                <span class="h">My classes &middot; Fall 2026</span>
+                <div class="item"><span class="g">B</span><b>CSCI 305</b>Programming Languages<span class="due">Quiz 5 &middot; tomorrow</span></div>
+                <div class="item"><span class="g">C+</span><b>CSCI 338</b>CS Theory<span class="due">PS4 &middot; in 2 days</span></div>
+                <div class="item"><span class="g">B+</span><b>M 221</b>Linear Algebra<span class="due">WebWork 10 &middot; tomorrow</span></div>
+                <div class="item on"><span class="g">C</span><b>PHSX 222</b>Physics II<span class="due late">Homework 9 &middot; 1 day late</span></div>
+              </div>
+              <div class="app-main">
+                <div class="you">Show my grade so far in each class. Which class needs the most attention?</div>
+                <div class="tool">classes_overview <b>done</b></div>
+                <div class="bot">
+                  <table class="mt">
+                    <tr><th>Class</th><th class="n">Grade</th><th>Next due</th></tr>
+                    <tr><td>M 221</td><td class="n">87.7 B+</td><td>WebWork 10, Nov 4</td></tr>
+                    <tr><td>CSCI 305</td><td class="n">83.7 B</td><td>Quiz 5, Nov 4</td></tr>
+                    <tr><td>CSCI 338</td><td class="n">77.7 C+</td><td>PS4, Nov 5</td></tr>
+                    <tr class="hl"><td>PHSX 222</td><td class="n">73.7 C</td><td class="late">Homework 9, late</td></tr>
+                  </table>
+                  <p style="margin-top:8px"><b>PHSX 222 needs the most attention.</b> It has your lowest grade, and Homework 9 is one day late. Exam 2 (68) pulls the grade down most.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">01</p>
+          <h2>Alex sees the problem early</h2>
+          <p>Alex clicks "My grades". The agent reads all four classes and names the one that needs attention, and the reason.</p>
+          <p>It is the first week of November. There is still time to fix it.</p>
+        </div>
+      </div>
+
+      <!-- 2. The scores Alex needs. -->
+      <div class="step">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="app">
+            <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Class: PHSX 222</span><span class="user">Alex Rivera</span></div>
+            <div class="app-main">
+              <div class="you">What do I need on Exam 3 and the final to get a B-?</div>
+              <div class="tool">class_grades <b>done</b> &nbsp; class_assignments <b>done</b> &nbsp; class_syllabus <b>done</b> &nbsp; run <b>done</b></div>
+              <div class="bot">
+                <p>A B- is 80%. I assume half credit for the late Homework 9, and full credit for Homework 10 and Lab 7.</p>
+                <table class="mt">
+                  <tr><th>Category</th><th class="n">Weight</th><th class="n">Expected</th></tr>
+                  <tr><td>Homework (45 of 60)</td><td class="n">15%</td><td class="n">75.0%</td></tr>
+                  <tr><td>Labs (37 of 40)</td><td class="n">20%</td><td class="n">92.5%</td></tr>
+                  <tr><td>Exams (Exam 2: 68 of 100)</td><td class="n">40%</td><td class="n">?</td></tr>
+                  <tr><td>Final (150 points)</td><td class="n">25%</td><td class="n">?</td></tr>
+                </table>
+                <table class="mt" style="margin-top:8px">
+                  <tr><th>Exam 3</th><th class="n">Final needed</th></tr>
+                  <tr><td>80 of 100</td><td class="n">83%</td></tr>
+                  <tr class="hl"><td>85 of 100</td><td class="n">79%</td></tr>
+                  <tr><td>90 of 100</td><td class="n">75%</td></tr>
+                </table>
+                <p style="margin-top:8px">The syllabus has no late policy for homework. Ask Dr. Wu if Homework 9 can get partial credit.</p>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">02</p>
+          <h2>A clear target, with the math shown</h2>
+          <p>The agent reads the point values and the grade weights, and it calculates with a small script. It states each assumption.</p>
+          <p>Where the syllabus does not answer, the agent says so and sends Alex to the instructor.</p>
+        </div>
+      </div>
+
+      <!-- 3. The study plan. -->
+      <div class="step">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="app">
+            <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Class: PHSX 222</span><span class="user">Alex Rivera</span></div>
+            <div class="app-main">
+              <div class="you">Make me a plan to get 85 on Exam 3.</div>
+              <div class="tool">class_syllabus <b>done</b> &nbsp; class_materials <b>done</b></div>
+              <div class="bot">
+                <h4>Plan to Exam 3 (Mon Nov 23)</h4>
+                <table class="mt">
+                  <tr><th>When</th><th>Do</th></tr>
+                  <tr class="hl"><td>Tonight</td><td>Finish Homework 9 and turn it in</td></tr>
+                  <tr><td>Nov 4-5</td><td>Lab 7: Magnetic force</td></tr>
+                  <tr><td>Nov 6-9</td><td>Read Ch. 28, do Homework 10: Ampere's law</td></tr>
+                  <tr><td>Nov 10</td><td>Office hours: go over Exam 2</td></tr>
+                  <tr><td>Nov 11-15</td><td>Ch. 27-28 practice problems, 30 min a day</td></tr>
+                  <tr><td>Nov 16-20</td><td>Ch. 29: Faraday's law, practice quiz in chat</td></tr>
+                  <tr><td>Nov 21-22</td><td>Practice exam on Ch. 27-29</td></tr>
+                </table>
+                <p style="margin-top:8px">Do you want these in your calendar?</p>
+              </div>
+              <div class="btns"><span class="go">Add to calendar</span><span>Change the plan</span></div>
+            </div>
+          </div>
+        </figure>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">03</p>
+          <h2>A plan that fits the class schedule</h2>
+          <p>The plan follows the syllabus: the late work first, then the labs and homework that are due, then each chapter on Exam 3.</p>
+          <p>The class helper makes the practice quizzes from the lecture notes.</p>
+        </div>
+      </div>
+
+      <!-- 4. Booking office hours. -->
+      <div class="step">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="app">
+            <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Class: PHSX 222</span><span class="user">Alex Rivera</span></div>
+            <div class="app-main">
+              <div class="you">Book office hours with Dr. Wu. I want to go over Exam 2 and ask about Homework 9.</div>
+              <div class="pcard">
+                <div class="pcard-head"><span class="avatar gold">CW</span><span><small>Book office hours?</small>Dr. Chen Wu (mock)</span><span class="pill">Tue Nov 10</span></div>
+                <div class="pcard-body">
+                  <table>
+                    <tr><td>When</td><td>Tue Nov 10, 2:00-2:15 PM</td><td></td></tr>
+                    <tr><td>Where</td><td>Barnard Hall 214</td><td></td></tr>
+                  </table>
+                  <div class="qa">
+                    <p class="q">"I want to go over my Exam 2 mistakes on magnetic force. Can Homework 9 get partial credit? I turned it in one day late."</p>
+                  </div>
+                  <ul class="checks"><li><span class="dot ok"></span>Share my Exam 2 score with Dr. Wu</li></ul>
+                  <div class="btns"><span class="go press">Book</span><span>Edit</span><span>Cancel</span></div>
+                </div>
+              </div>
+              <div class="done">Booked. Dr. Wu gets your note (mock).</div>
+            </div>
+          </div>
+        </figure>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">04</p>
+          <h2>Office hours, with the question ready</h2>
+          <p>The agent finds an open slot and writes the note in Alex's words. Alex decides what to share, and approves the booking.</p>
+          <p>Students who need office hours most often do not go. This step makes it easy to go.</p>
+        </div>
+      </div>
+
+      <!-- 5. The instructor side. -->
+      <div class="step">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="app">
+            <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Office hours</span><span class="user">Dr. Chen Wu</span></div>
+            <div class="app-body">
+              <div class="app-side">
+                <span class="h">Tue Nov 10</span>
+                <div class="item"><b>2:00 PM</b>Alex Rivera</div>
+                <div class="item"><b>2:15 PM</b>Open</div>
+                <div class="item"><b>2:30 PM</b>Sam Ortiz</div>
+              </div>
+              <div class="app-main">
+                <div class="pcard">
+                  <div class="pcard-head"><span class="avatar">AR</span><span><small>2:00 PM &middot; office hours</small>Alex Rivera</span><span class="pill">PHSX 222</span></div>
+                  <div class="pcard-body">
+                    <div class="qa"><p class="q">"I want to go over my Exam 2 mistakes on magnetic force. Can Homework 9 get partial credit?"</p></div>
+                    <ul class="checks">
+                      <li><span class="dot warn"></span>Exam 2: 68. Most points lost on Problems 3 and 5 (magnetic force on a wire).</li>
+                      <li><span class="dot ok"></span>Homework 9 turned in, 1 day late</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="you">Tell Alex half credit is fine this time. Bring Exam 2.</div>
+                <div class="done">Sent to Alex (mock).</div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <div class="step-text">
+          <p class="who"><span class="avatar gold">CW</span> Dr. Wu &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">05</p>
+          <h2>The instructor is ready before the meeting</h2>
+          <p>Dr. Wu sees the question and only the data that Alex chose to share. Dr. Wu answers the late-work question before the meeting, so the meeting is about physics.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt">
+      <h2>What this story shows</h2>
+      <div class="grid-4">
+        <article class="cap"><h3>Early, not late</h3><p>The problem shows in week 11, when there is still time to fix it.</p></article>
+        <article class="cap"><h3>Math with its assumptions</h3><p>The agent calculates with code and states each assumption.</p></article>
+        <article class="cap"><h3>The student shares</h3><p>The instructor sees only what the student chose to share.</p></article>
+        <article class="cap"><h3>People, not only the agent</h3><p>The agent sends the student to office hours, and makes the meeting better.</p></article>
+      </div>
+    </section>
+
+    <section class="band m-cta">
+      <h2>More stories</h2>
+      <p>Each story follows one person through a task with CatChat.</p>
+      <a class="btn primary" href="./">All stories</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>AITG &middot; Montana State University</span>
+    <a class="mono" href="mailto:carson.gross@montana.edu">carson.gross@montana.edu</a>
+  </footer>
+</body>
+</html>
