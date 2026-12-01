@@ -1,0 +1,101 @@
+/* The story pages. They use the tokens in ../styles.css and the windows in ../desktop.css. */
+
+.s-hero { padding: clamp(40px, 7vw, 88px) var(--gutter) 24px; border-bottom: 1px solid var(--line);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px; }
+.s-hero .kicker a { color: inherit; text-decoration: none; }
+.s-hero .note { font: 400 13px var(--mono); color: var(--muted); }
+
+/* The cast: the people in the story. */
+.cast { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 16px; padding: 0; list-style: none; }
+.cast li { display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--line); padding: 8px 14px 8px 8px; font-size: 15px; }
+.cast small { display: block; color: var(--muted); font-size: 13px; }
+
+.avatar { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font: 600 13px var(--sans); color: #fff; background: var(--blue); }
+.avatar.gold { background: #d99a00; color: #fff; }
+
+/* A step: a label for the actor, then the frame and the text. */
+.step { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; padding: 40px 0; border-bottom: 1px solid var(--line); }
+.step:last-child { border-bottom: 0; }
+.step .window { max-width: none; }
+.step-text h2 { font-size: 26px; color: var(--blue); margin-bottom: 10px; }
+.step-text p { color: var(--muted); margin: 0 0 12px; }
+.who { display: inline-flex; align-items: center; gap: 8px; font: 400 13px var(--mono); color: var(--muted); margin-bottom: 10px; }
+.who .avatar { width: 26px; height: 26px; font-size: 11px; }
+.real, .mock { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; padding: 2px 6px; border-radius: 3px; }
+.real { background: #e2f3e6; color: #1d6b33; }
+.mock { background: #fdf0cc; color: #7a5600; }
+
+/* A mockup of the app. The look follows the catai desktop app. */
+.app { font: 400 14px/1.45 var(--sans); color: #1b2433; background: #f4f4f2; }
+.app-top { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #fff; border-bottom: 1px solid #d9dde3; }
+.app-top img { width: 30px; height: 30px; }
+.app-top .name { font: 600 18px var(--mono); color: var(--blue); }
+.app-top .view { padding: 4px 10px; border: 1px solid #d6c590; background: #fbf3dc; border-radius: 4px; font-weight: 600; font-size: 13px; }
+.app-top .user { margin-left: auto; padding: 4px 10px; border: 1px solid #ccd2db; border-radius: 4px; font-size: 13px; }
+.app-body { display: grid; grid-template-columns: 200px 1fr; min-height: 380px; }
+.app-side { background: #eceef1; border-right: 1px solid #d9dde3; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.app-side .h { font-size: 12px; color: #6a7383; padding: 2px 4px; }
+.app-side .item { background: #fff; border: 1px solid #d3d8df; border-radius: 4px; padding: 6px 8px; font-size: 12px; }
+.app-side .item b { display: block; color: var(--blue); font-size: 13px; }
+.app-side .item.on { border-color: var(--blue); box-shadow: inset 3px 0 0 var(--blue); }
+.app-main { padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.app-main .you { align-self: flex-end; background: #e4ebf5; border-radius: 10px; padding: 8px 12px; max-width: 80%; }
+.app-main .bot { max-width: 92%; }
+.app-main .bot p { margin: 0 0 6px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.dot.ok { background: #2f9e55; }
+.dot.warn { background: #e0a100; }
+.dot.new { background: var(--blue); }
+
+/* The queue: one row for each plan. */
+.queue { background: #fff; border: 1px solid #d3d8df; border-radius: 6px; overflow: hidden; }
+.queue .row { display: grid; grid-template-columns: 1.4fr 1fr 0.7fr 1fr; gap: 8px; padding: 8px 12px; border-top: 1px solid #e6e9ee; align-items: center; font-size: 13px; }
+.queue .row.head { border-top: 0; background: #f2f4f7; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #6a7383; }
+.queue .row.on { background: #fff9e8; box-shadow: inset 3px 0 0 #e0a100; }
+.queue .mono { font-size: 12px; }
+
+/* A card in the chat, like the plan card in the app. */
+.pcard { background: #fff; border: 1px solid #cfd6e0; border-radius: 8px; overflow: hidden; }
+.pcard-head { display: flex; align-items: center; gap: 10px; background: #1a3f8f; color: #fff; padding: 8px 12px; }
+.pcard-head.ok { background: #1d6b33; }
+.pcard-head small { display: block; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+.pcard-head .pill { margin-left: auto; background: rgba(255, 255, 255, 0.2); border-radius: 12px; padding: 2px 10px; font-weight: 600; font-size: 12px; }
+.pcard-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.pcard table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.pcard td { padding: 4px 6px; border-bottom: 1px dashed #dde2e9; }
+.pcard td:first-child { font: 600 12px var(--mono); width: 6.5em; }
+.pcard td:last-child { text-align: right; color: #6a7383; }
+.checks { margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.checks li { padding: 2px 0; }
+.qa { border-left: 3px solid #e0a100; padding: 2px 0 2px 10px; font-size: 13px; }
+.qa p { margin: 0 0 4px; }
+.qa .q { font-style: italic; color: #4b5566; }
+.cite { font: 400 11px var(--mono); color: #6a7383; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btns span { padding: 5px 12px; border-radius: 4px; border: 1px solid #c6ccd6; background: #fff; font-weight: 600; font-size: 13px; }
+.btns .go { background: #f2ae00; border-color: #d99a00; color: #1b2433; }
+.btns .press { box-shadow: 0 0 0 3px rgba(0, 56, 117, 0.35); }
+.done { background: #e7f4ea; color: #1d6b33; padding: 6px 10px; border-radius: 4px; font-size: 13px; }
+
+/* The ideas list on the index page. */
+.ideas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.idea { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--blue); padding: 20px 22px; }
+.idea.soon { border-top-color: var(--line); }
+.idea h3 { margin: 4px 0 8px; font-size: 19px; }
+.idea h3 a { text-decoration: none; }
+.idea p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+.idea .tag { font-size: 11px; }
+
+@media (max-width: 860px) {
+  .step { grid-template-columns: 1fr; }
+  .step-text { order: -1; }
+  .app-body { grid-template-columns: 1fr; }
+  .app-side { display: none; }
+  .app-body { min-height: 0; }
+  .app-top .user { display: none; }
+  .queue .row { grid-template-columns: 1.4fr 1fr; }
+  .queue .row > :nth-child(n+3) { display: none; }
+}
+
+.s-hero + .band { padding-top: 16px; }

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan to Approval - AITG</title>
+  <meta name="description" content="A CatChat story: a student builds a semester plan, sends it to an advisor, and the advisor approves it.">
+  <link rel="icon" href="../assets/wordmark.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#003875">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AITG">
+  <meta property="og:title" content="Plan to Approval - AITG">
+  <meta property="og:description" content="A student builds a semester plan, sends it to an advisor, and the advisor approves it.">
+  <meta property="og:url" content="https://aitg.cs.montana.edu/stories/plan-to-approval.html">
+  <meta property="og:image" content="https://aitg.cs.montana.edu/assets/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../mobile.css">
+  <link rel="stylesheet" href="../desktop.css">
+  <link rel="stylesheet" href="stories.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../">
+      <img src="../assets/wordmark.svg" alt="" width="44" height="44">
+      <span class="brand-text">
+        <span class="brand-name">AITG</span>
+        <span class="brand-sub">AI Transformation Group</span>
+      </span>
+    </a>
+    <nav>
+      <a href="../#work">Work</a>
+      <a href="./">Stories</a>
+      <a href="../essays/">Essays</a>
+      <a href="../#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="s-hero">
+      <p class="kicker"><a href="./">// Stories</a> &middot; 01</p>
+      <h1>Plan to <span class="gold">approval</span></h1>
+      <p class="lede">A student builds next semester's plan with CatChat and sends it to an advisor. The advisor reviews it with CatChat and approves it. Two people make the decisions, and the agent does the checks.</p>
+      <ul class="cast">
+        <li><span class="avatar">AR</span><span>Alex Rivera<small>Junior, Computer Science</small></span></li>
+        <li><span class="avatar gold">SL</span><span>Dr. Sam Lee<small>Academic advisor</small></span></li>
+      </ul>
+      <p class="note">All people and data are mock data. <span class="real">App</span> shows a screen from the demo mode of CatChat Desktop. <span class="mock">Concept</span> shows a mockup of a screen that does not exist yet.</p>
+    </section>
+
+    <section class="band">
+
+      <!-- 1. The student builds and sends the plan (real screen). -->
+      <div class="step">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <img src="../assets/desktop-screen-shots/01-advising.jpg" alt="The plan card: Spring 2027, five classes, 15 credits, a note to Dr. Sam Lee, and a confirmation number" loading="lazy">
+        </figure>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="real">App</span></p>
+          <p class="idx-label">01</p>
+          <h2>Alex builds a plan and sends it</h2>
+          <p>Alex clicks "Plan next semester". The agent reads the transcript, the degree requirements, and the Spring 2027 sections, and it builds a 15-credit plan with Alex.</p>
+          <p>Alex adds two questions for the advisor and approves the send. The agent cannot send the plan without that approval.</p>
+        </div>
+      </div>
+
+      <!-- 2. The advisor's queue (concept). -->
+      <div class="step">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="app">
+            <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Advising queue</span><span class="user">Dr. Sam Lee</span></div>
+            <div class="app-body">
+              <div class="app-side">
+                <span class="h">Advisor tasks</span>
+                <div class="item on"><b>Plans to review</b>4 waiting</div>
+                <div class="item"><b>My advisees</b>38 students</div>
+                <div class="item"><b>Holds</b>12 to release</div>
+                <div class="item"><b>Office hours</b>Mon, Wed, Thu</div>
+              </div>
+              <div class="app-main">
+                <div class="queue">
+                  <div class="row head"><span>Student</span><span>Plan</span><span>Credits</span><span>Pre-check</span></div>
+                  <div class="row on"><span><span class="dot new"></span>Alex Rivera</span><span class="mono">PLAN-MWLCT0NU</span><span>15</span><span><span class="dot warn"></span>1 flag, 2 questions</span></div>
+                  <div class="row"><span>Jordan Avery</span><span class="mono">PLAN-MWK8Q2RA</span><span>16</span><span><span class="dot ok"></span>No problems</span></div>
+                  <div class="row"><span>Casey Morgan</span><span class="mono">PLAN-MWJZ71PD</span><span>12</span><span><span class="dot warn"></span>Below full time</span></div>
+                  <div class="row"><span>Riley Chen</span><span class="mono">PLAN-MWJ4X9KE</span><span>15</span><span><span class="dot ok"></span>No problems</span></div>
+                </div>
+                <div class="bot"><p>Four plans are waiting. Two have no problems. Alex Rivera's plan has one flag and two questions. Do you want to start there?</p></div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <div class="step-text">
+          <p class="who"><span class="avatar gold">SL</span> Dr. Lee &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">02</p>
+          <h2>The plan arrives in the advisor's queue</h2>
+          <p>Before Dr. Lee opens a plan, the agent checks it against the degree audit, the prerequisites, and the seats. The queue shows which plans need attention.</p>
+        </div>
+      </div>
+
+      <!-- 3. The review (concept). -->
+      <div class="step">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="app">
+            <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Alex Rivera</span><span class="user">Dr. Sam Lee</span></div>
+            <div class="app-main">
+              <div class="pcard">
+                <div class="pcard-head"><span class="avatar">AR</span><span><small>Plan from Alex Rivera</small>Spring 2027 &middot; PLAN-MWLCT0NU</span><span class="pill">15 credits</span></div>
+                <div class="pcard-body">
+                  <ul class="checks">
+                    <li><span class="dot ok"></span>All prerequisites done or in progress this fall</li>
+                    <li><span class="dot ok"></span>On track to graduate in Spring 2028</li>
+                    <li><span class="dot warn"></span>CSCI 440 has 6 seats left. CSCI 451 is open and fills the same elective.</li>
+                  </ul>
+                  <div class="qa">
+                    <p class="q">"Does CSCI 482R count for the Research and Creative Experience (R) core requirement?"</p>
+                    <p><b>Draft answer:</b> Yes. CSCI 482R fills the R core.</p>
+                    <p class="cite">Source: mock catalog, CSCI 482R</p>
+                  </div>
+                  <div class="qa">
+                    <p class="q">"If I don't get a seat in CSCI 440, is another 4xx elective acceptable?"</p>
+                    <p><b>Draft answer:</b> Yes. Take CSCI 451 as the backup. It counts toward the 12 elective credits.</p>
+                    <p class="cite">Source: mock degree requirements, CS electives</p>
+                  </div>
+                  <div class="btns"><span class="go">Approve and release hold</span><span>Edit answers</span><span>Ask for changes</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <div class="step-text">
+          <p class="who"><span class="avatar gold">SL</span> Dr. Lee &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">03</p>
+          <h2>The advisor reviews with the facts in front of them</h2>
+          <p>The agent shows its checks and drafts an answer to each question, with the source. Dr. Lee reads the drafts and edits them where necessary.</p>
+          <p>The advisor spends the time on the student, not on the checks.</p>
+        </div>
+      </div>
+
+      <!-- 4. The approval (concept). -->
+      <div class="step">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="app">
+            <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Alex Rivera</span><span class="user">Dr. Sam Lee</span></div>
+            <div class="app-main">
+              <div class="you">Approve it. Add: "Nice plan, Alex. Register for CSCI 440 on the first day."</div>
+              <div class="pcard">
+                <div class="pcard-head"><span class="avatar">AR</span><span><small>Approve this plan?</small>Spring 2027 &middot; PLAN-MWLCT0NU</span><span class="pill">15 credits</span></div>
+                <div class="pcard-body">
+                  <ul class="checks">
+                    <li>Send the approval and the two answers to Alex</li>
+                    <li>Add your note</li>
+                    <li>Release the Spring 2027 registration hold</li>
+                  </ul>
+                  <div class="btns"><span class="go press">Approve</span><span>Cancel</span></div>
+                </div>
+              </div>
+              <div class="done">Approved. The registration hold is released. Alex gets the reply now (mock).</div>
+            </div>
+          </div>
+        </figure>
+        <div class="step-text">
+          <p class="who"><span class="avatar gold">SL</span> Dr. Lee &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">04</p>
+          <h2>The advisor approves and releases the hold</h2>
+          <p>Dr. Lee approves in one sentence. The agent shows each action before it does it, and Dr. Lee confirms. The hold release is in the same step, so the student does not wait for a second office.</p>
+        </div>
+      </div>
+
+      <!-- 5. The student gets the reply (concept). -->
+      <div class="step">
+        <figure class="window">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="app">
+            <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Advising</span><span class="user">Alex Rivera</span></div>
+            <div class="app-main">
+              <div class="pcard">
+                <div class="pcard-head ok"><span class="avatar gold">SL</span><span><small>Plan approved</small>From: Dr. Sam Lee (mock)</span><span class="pill">Spring 2027</span></div>
+                <div class="pcard-body">
+                  <table>
+                    <tr><td>CSCI 460</td><td>Operating Systems</td><td>3</td></tr>
+                    <tr><td>CSCI 468</td><td>Compilers</td><td>3</td></tr>
+                    <tr><td>CSCI 446</td><td>Artificial Intelligence</td><td>3</td></tr>
+                    <tr><td>CSCI 440</td><td>Database Systems (backup: CSCI 451)</td><td>3</td></tr>
+                    <tr><td>HSTA 101</td><td>American History I</td><td>3</td></tr>
+                  </table>
+                  <div class="qa"><p>"Nice plan, Alex. Register for CSCI 440 on the first day."</p></div>
+                  <ul class="checks">
+                    <li><span class="dot ok"></span>CSCI 482R fills the R core.</li>
+                    <li><span class="dot ok"></span>CSCI 451 is an approved backup for CSCI 440.</li>
+                    <li><span class="dot ok"></span>Registration hold released</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="bot"><p>Your plan is approved. Registration opens Nov 10 at 7:00 AM. Do you want a reminder, and a cart with these five classes?</p></div>
+              <div class="btns"><span class="go">Make the cart</span><span>Remind me</span></div>
+            </div>
+          </div>
+        </figure>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">05</p>
+          <h2>Alex gets the answer and gets ready to register</h2>
+          <p>The approval arrives in the same chat as the plan, with the advisor's answers and note. The agent offers the next step: a reminder and a registration cart.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt">
+      <h2>What this story shows</h2>
+      <div class="grid-4">
+        <article class="cap"><h3>People decide</h3><p>The student approves the send. The advisor approves the plan. The agent does not decide for them.</p></article>
+        <article class="cap"><h3>The agent checks</h3><p>Prerequisites, seats, and degree progress are checked before a person reads the plan.</p></article>
+        <article class="cap"><h3>One thread</h3><p>The plan, the questions, the answers, and the approval stay in one conversation.</p></article>
+        <article class="cap"><h3>Fewer offices</h3><p>The hold release happens with the approval, not as a separate request.</p></article>
+      </div>
+    </section>
+
+    <section class="band m-cta">
+      <h2>More stories</h2>
+      <p>Each story follows one person through a task with CatChat.</p>
+      <a class="btn primary" href="./">All stories</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>AITG &middot; Montana State University</span>
+    <a class="mono" href="mailto:carson.gross@montana.edu">carson.gross@montana.edu</a>
+  </footer>
+</body>
+</html>
