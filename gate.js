@@ -7,7 +7,15 @@
   var TARGET = "https://www.gsoc.montana.edu/";
   var NETS = [["153.90.0.0", 16], ["192.31.215.0", 24], ["192.105.205.0", 24]];
   if (location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1") return;
-  try { if (sessionStorage.getItem("aitg-campus") === "1") return; } catch (e) {}
+  // Bypass: "?campus=1" marks this browser session as on campus. A split-tunnel VPN sends the IP check
+  // through the home network, so VPN users need this link.
+  var bypass = /(^|[?&])campus=1(&|$)/.test(location.search);
+  try {
+    if (bypass) sessionStorage.setItem("aitg-campus", "1");
+    if (sessionStorage.getItem("aitg-campus") === "1") return;
+  } catch (e) {
+    if (bypass) return;
+  }
 
   var root = document.documentElement;
   root.style.visibility = "hidden";
