@@ -8,7 +8,7 @@
   background: #fff;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 0 0 1px #c9d1dd, 0 30px 60px rgba(0, 56, 117, 0.22);
+  box-shadow: 0 0 0 1px #c9d1dd, 0 30px 60px rgba(22, 41, 96, 0.22);
 }
 .window .bar { display: flex; gap: 7px; padding: 10px 12px; background: #e9edf3; border-bottom: 1px solid #d3d9e3; }
 .window .bar i { width: 11px; height: 11px; border-radius: 50%; background: #c3cad6; }

@@ -30,3 +30,5 @@
   .prose { font-size: 17px; }
   .essays-index .log li { grid-template-columns: 1fr; }
 }
+
+.essays-h1 { font-weight: 600; font-size: 28px; margin: 0 0 8px; color: var(--ink); }

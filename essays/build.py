@@ -46,7 +46,7 @@ HEAD = """<!doctype html>
   <link rel="icon" href="../assets/wordmark.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <meta name="theme-color" content="#003875">
+  <meta name="theme-color" content="#162960">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="AITG">
   <meta property="og:title" content="{title}">
@@ -111,7 +111,7 @@ items = "\n".join(f"""      <li><a href="{s}.html"><span class="date">{d}</span>
 index = HEAD.format(title="Essays", desc="Essays by Carson Gross on AI, software, and the university.",
                     canonical="https://aitg.cs.montana.edu/essays/", page="") + f"""
   <main class="band essays-index">
-    <h2><span class="idx">//</span> Essays</h2>
+    <h1 class="essays-h1"><span class="idx">//</span> Essays</h1>
     <p class="section-lede">Essays on AI, software, and the university, by Carson Gross. First published on <a href="https://htmx.org/essays/">htmx.org</a>.</p>
     <ul class="log">
 {items}
