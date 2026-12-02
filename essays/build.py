@@ -39,6 +39,7 @@ HEAD = """<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script src="../gate.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title} - AITG</title>
   <meta name="description" content="{desc}">
