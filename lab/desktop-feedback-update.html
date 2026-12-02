@@ -152,7 +152,7 @@
 <figure class="diagram"><img src="img/update-sequence.svg" alt="Sequence diagram. The app gets the feed file from the release host and receives the version, files and sha512. If the version is newer, the app gets the blockmaps and changed blocks, checks the sha512 and the signature, and shows the notice Restart to update. When the student clicks Restart, the app calls quitAndInstall."><figcaption>Figure 3. Automatic update sequence (Phase B).</figcaption></figure>
 
 <h3>Release host</h3>
-<pre><code>&lt;host&gt;/catchat/desktop/
+<pre tabindex="0"><code>&lt;host&gt;/catchat/desktop/
   latest.json                          Phase A notice
   latest.yml                           Phase B feed, Windows
   latest-mac.yml                       Phase B feed, macOS

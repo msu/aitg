@@ -90,7 +90,7 @@
               <div class="you">Quiz 5 on closures is tomorrow. Test me.</div>
               <div class="quiz">
                 <p style="margin:0 0 6px"><b>What does <code>(add5 1)</code> return?</b></p>
-                <pre>(define (make-adder n) (lambda (x) (+ x n)))
+                <pre tabindex="0">(define (make-adder n) (lambda (x) (+ x n)))
 (define add5 (make-adder 5))
 (define n 100)
 (add5 1)</pre>
@@ -156,13 +156,13 @@
             <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Class: CSCI 305</span><span class="user">Alex Rivera</span></div>
             <div class="app-main">
               <div class="you">My closures give the wrong answer. Here is my apply:</div>
-              <pre>(define (apply-closure c args env)
+              <pre tabindex="0">(define (apply-closure c args env)
   (eval (closure-body c)
         (extend <span class="hl">env</span> (closure-params c) args)))</pre>
               <div class="bot">
                 <p>Look at the highlighted <code>env</code>. Which environment is it: the one where the lambda was made, or the one where it is called?</p>
                 <p>Test it with the example from the closures quiz:</p>
-                <pre>(let ([n 5])
+                <pre tabindex="0">(let ([n 5])
   (let ([f (lambda (x) (+ x n))])
     (let ([n 100])
       (f 1))))</pre>
