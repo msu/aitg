@@ -114,7 +114,7 @@ index = HEAD.format(title="Essays", desc="Essays by Carson Gross on AI, software
                     canonical="https://aitg.cs.montana.edu/essays/", page="") + f"""
   <main id="main" class="band essays-index">
     <h1 class="essays-h1"><span class="idx">//</span> Essays</h1>
-    <p class="section-lede">Essays on AI, software, and the university, by Carson Gross. First published on <a href="https://htmx.org/essays/">htmx.org</a>.</p>
+    <p class="section-lede">Essays on AI, software, and the university.</p>
     <ul class="log">
 {items}
     </ul>

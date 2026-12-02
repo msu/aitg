@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="../gate.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CatChat Desktop: Feedback and Update Architecture - AITG</title>
+  <meta name="description" content="The system and server architecture for feedback, error reports, and updates in CatChat Desktop.">
+  <link rel="icon" href="../assets/wordmark.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#162960">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AITG">
+  <meta property="og:title" content="CatChat Desktop: Feedback and Update Architecture">
+  <meta property="og:description" content="The system and server architecture for feedback, error reports, and updates in CatChat Desktop.">
+  <meta property="og:url" content="https://aitg.cs.montana.edu/lab/desktop-feedback-update.html">
+  <meta property="og:image" content="https://aitg.cs.montana.edu/assets/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../essays/essays.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="../">
+      <img src="../assets/wordmark.svg" alt="" width="44" height="44">
+      <span class="brand-text">
+        <span class="brand-name">AITG</span>
+        <span class="brand-sub">AI Transformation Group</span>
+      </span>
+    </a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><i></i><i></i><i></i></button>
+    <nav id="site-nav" aria-label="Main" onclick="this.parentNode.classList.remove('open')">
+      <a href="../#work">Work</a>
+      <a href="../stories/">Stories</a>
+      <a href="../#lab">Lab</a>
+      <a href="../essays/">Essays</a>
+      <a href="../#about">About</a>
+    </nav>
+  </header>
+
+  <main id="main" class="essay band">
+    <p class="kicker"><a href="../#lab">// Lab</a></p>
+    <h1>CatChat Desktop: Feedback and Update Architecture</h1>
+    <p class="byline">AITG &middot; 2026-12-02 &middot; Architecture, draft</p>
+    <article class="prose">
+
+<h2>Scope</h2>
+<p>This document gives the system and server architecture for two functions of CatChat Desktop:</p>
+<ul>
+  <li>Feedback and error reports, with an optional screenshot.</li>
+  <li>Check for updates, and the update of the app.</li>
+</ul>
+<p>It is for CatChat Desktop only. CatChat CLI and CatChat Mobile have their own update systems:</p>
+<ul>
+  <li>CatChat CLI updates from its install command and its own update command.</li>
+  <li>CatChat Mobile updates from the app stores, or from the web server for the web app.</li>
+</ul>
+<p>CatChat CLI uses the same feedback service. This document does not describe the CLI client.</p>
+
+<h2>Status</h2>
+<table>
+  <tr><th>Part</th><th>Status</th></tr>
+  <tr><td>Feedback service (API, database, screenshot storage, rate limit)</td><td>Built</td></tr>
+  <tr><td>Feedback form with screenshot, conversation, and NetID (each opt-in)</td><td>Built</td></tr>
+  <tr><td>Error reports from the model, the agent, the main process, and the window</td><td>Built</td></tr>
+  <tr><td>macOS and Windows installers (electron-builder)</td><td>Built, not signed</td></tr>
+  <tr><td>Screenshot cover tool, crash records, report retention</td><td>Proposed</td></tr>
+  <tr><td>Update notice (Phase A)</td><td>Proposed</td></tr>
+  <tr><td>Automatic update (Phase B)</td><td>Proposed. Needs signed apps.</td></tr>
+</table>
+
+<h2>Overview</h2>
+<figure class="diagram"><img src="img/desktop-overview.svg" alt="Component diagram. On the student computer, the window talks to the main process over IPC, and the main process starts the agent. The main process sends reports to the feedback service with HTTPS POST, and reads the release host with HTTPS GET. The feedback service writes to a reports database and a screenshot store. Build machines upload signed builds to the release host."><figcaption>Figure 1. Components and connections.</figcaption></figure>
+<p>The two functions share no server. Each server is small, and each can move to another host without a change to the other.</p>
+
+<h2>Feedback and Error Reports</h2>
+
+<h3>Client</h3>
+<ul>
+  <li>Help &gt; Send Feedback opens the form. "Report this error" on an error message opens the same form.</li>
+  <li>The main process takes a screenshot of the app window before the form opens. It does not capture the screen or other apps, so the OS asks for no permission.</li>
+  <li>The form has three opt-in boxes: screenshot, conversation, and NetID. No box is ticked at the start.</li>
+  <li>The student sees the exact screenshot and the exact error text before Send.</li>
+  <li>Nothing goes out without a click on Send. This rule is the same for crashes.</li>
+</ul>
+
+<h3>Error sources</h3>
+<table>
+  <tr><th>Source</th><th>How the app gets it</th><th>Status</th></tr>
+  <tr><td>Model or server error</td><td>The window sends the error text</td><td>Built</td></tr>
+  <tr><td>Agent stopped</td><td>Exit code, signal, last 100 lines of stderr</td><td>Built</td></tr>
+  <tr><td>Main process error</td><td><code>uncaughtException</code>, <code>unhandledRejection</code></td><td>Built</td></tr>
+  <tr><td>Window error</td><td><code>error</code>, <code>unhandledrejection</code>, React error boundary</td><td>Built</td></tr>
+  <tr><td>Window process gone</td><td><code>render-process-gone</code></td><td>Proposed</td></tr>
+  <tr><td>GPU or utility process gone</td><td><code>app</code> event <code>child-process-gone</code></td><td>Proposed</td></tr>
+  <tr><td>Hard crash of the app</td><td><code>last-crash.json</code>, read at the next start</td><td>Proposed</td></tr>
+  <tr><td>Native crash dump</td><td><code>crashReporter</code>, with no upload</td><td>Proposed</td></tr>
+</table>
+<p>The app changes the home folder path to <code>~</code> in each stack trace before it shows the trace.</p>
+<p>Crash dumps stay on the student computer. A dump holds process memory, so it can hold chat text. The crash record contains the dump file name. Staff can then request the dump from the student.</p>
+
+<h3>Screenshot cover tool (proposed)</h3>
+<ul>
+  <li>The form shows the screenshot on a canvas. The student drags boxes over private parts, for example grades or names.</li>
+  <li>Each box is solid black. The tool does not use blur, because text can show through a blur.</li>
+  <li>The main process accepts the covered image only if it is a PNG, with the same size as the capture, and not more than 4 MB.</li>
+</ul>
+
+<h3>Feedback service</h3>
+<ul>
+  <li>One HTTPS endpoint: <code>POST /v1/report</code>, with a JSON body.</li>
+  <li>Fields: app, version, OS, model, kind (feedback, thumbs-down, error), text, error, conversation, NetID, screenshot.</li>
+  <li>A <code>source</code> field (model, window, agent, main, crash) is proposed, for queries by error type.</li>
+  <li>Limits: body 7 MB, screenshot 4 MB, conversation 1 MB, error 64 KB.</li>
+  <li>Rate limit: 10 reports for each IP address in one hour. The service keeps a salted hash of the IP address, not the address.</li>
+  <li>Reports go to a database table. Screenshots go to object storage, with the report id as the key.</li>
+  <li>A daily job is proposed. The job deletes reports and screenshots that are older than the retention period, for example 180 days.</li>
+  <li>Staff read the reports with database queries. There is no dashboard.</li>
+</ul>
+<p>The service runs now on Cloudflare Workers, D1, and R2. The request handler is one pure function, so it can move to a small Node server on an MSU host if MSU requires it.</p>
+
+<h3>Feedback sequence</h3>
+<figure class="diagram"><img src="img/feedback-sequence.svg" alt="Sequence diagram. The student opens Help, Send Feedback. The window sends feedback-open to the main process, which captures the page and returns a preview. The student ticks boxes, covers parts, and clicks Send. The window sends feedback-send. The main process sends POST /v1/report. The feedback service saves the row and the PNG and returns the id. The window shows Thank you."><figcaption>Figure 2. Feedback report sequence.</figcaption></figure>
+
+<h2>Updates</h2>
+
+<h3>Phase A: update notice (no signing)</h3>
+<ul>
+  <li>The release host has one static file, <code>latest.json</code>: version, date, notes, and the download page or install command.</li>
+  <li>The app reads it at start (one time each day, 5 second timeout) and from Help &gt; Check for Updates.</li>
+  <li>If the version is newer, the app shows one notice. The notice has the version, the notes, and a link or a copy button.</li>
+  <li>The app does not download or install. The student installs the new version.</li>
+</ul>
+<p>An unsigned installer from a browser gets the download mark. macOS then blocks it, and Windows SmartScreen shows a warning. For this reason, the Phase A notice must give installation instructions for this case, or the install command.</p>
+
+<h3>Phase B: automatic update (signed apps)</h3>
+<ul>
+  <li>The app uses electron-updater with the "generic" provider. The provider reads files from any HTTPS static host.</li>
+  <li>The release host has the installers, the blockmap files, and the feed files <code>latest.yml</code> (Windows) and <code>latest-mac.yml</code> (macOS).</li>
+  <li>The app downloads the update in the background. Blockmaps let it download only the changed blocks.</li>
+  <li>When the download is complete, the app shows "Restart to update". The app does not restart during a chat.</li>
+  <li>macOS: the update works only for a signed app. Windows: the updater checks the publisher signature of the new installer.</li>
+  <li>The app carries the agent (CatChat CLI) and git inside it. One update changes the app, the agent, and git together.</li>
+</ul>
+
+<h3>Update sequence (Phase B)</h3>
+<figure class="diagram"><img src="img/update-sequence.svg" alt="Sequence diagram. The app gets the feed file from the release host and receives the version, files and sha512. If the version is newer, the app gets the blockmaps and changed blocks, checks the sha512 and the signature, and shows the notice Restart to update. When the student clicks Restart, the app calls quitAndInstall."><figcaption>Figure 3. Automatic update sequence (Phase B).</figcaption></figure>
+
+<h3>Release host</h3>
+<pre><code>&lt;host&gt;/catchat/desktop/
+  latest.json                          Phase A notice
+  latest.yml                           Phase B feed, Windows
+  latest-mac.yml                       Phase B feed, macOS
+  CatChat Desktop Setup &lt;v&gt;.exe        Windows installer (NSIS)
+  CatChat Desktop Setup &lt;v&gt;.exe.blockmap
+  CatChat Desktop-&lt;v&gt;-arm64.dmg        macOS first install
+  CatChat Desktop-&lt;v&gt;-arm64.zip        macOS update
+  CatChat Desktop-&lt;v&gt;-arm64.zip.blockmap</code></pre>
+<ul>
+  <li>The host is static HTTPS on an MSU domain. It needs no server code.</li>
+  <li>Blockmap downloads possibly require HTTP range requests. This is not verified. A test on the selected host is necessary.</li>
+</ul>
+
+<h3>Release pipeline</h3>
+<ol>
+  <li>Set the version. The app and the bundled agent have the same version.</li>
+  <li>Build on a Mac (<code>npm run dist:mac</code>) and on Windows (<code>npm run dist:win</code>). Each build must run on its own OS, because the bundled git is for one OS.</li>
+  <li>Sign each build. Notarize the macOS build.</li>
+  <li>Upload the installers and the blockmaps.</li>
+  <li>Upload the feed files and <code>latest.json</code> last. This order prevents a client from reading a feed before its files are on the host.</li>
+  <li>For the first releases of a semester, set <code>stagingPercentage</code> in the feed. This setting releases the update to a percentage of students first.</li>
+</ol>
+
+<h2>Security and Privacy</h2>
+<ul>
+  <li>All traffic uses HTTPS.</li>
+  <li>Feedback and error reports go out only on Send. Each attachment is opt-in.</li>
+  <li>Screenshots show only the app window, and the student can cover parts of them.</li>
+  <li>A screenshot or a conversation can hold FERPA data, for example grades or advising notes. MSU must decide the classification and the retention period of the reports.</li>
+  <li>Phase B trusts only installers with the MSU signature. A change to the release host alone cannot install code.</li>
+  <li>The signing keys stay on the build machines or in a cloud signing service. They do not go to the release host.</li>
+</ul>
+
+<h2>What MSU Must Provide</h2>
+<ul>
+  <li>A static HTTPS host on an MSU domain, with upload access for the release pipeline.</li>
+  <li>An Apple Developer Program membership for MSU, and a Developer ID certificate. The cost is approximately 99 USD each year. This cost requires confirmation from Apple.</li>
+  <li>Windows code signing: a cloud signing service (for example Azure Artifact Signing) or an EV certificate. The cost is not verified.</li>
+  <li>A Mac build machine for signing and notarization.</li>
+  <li>A decision on the FERPA classification and the retention period of reports.</li>
+</ul>
+
+<h2>Open Questions</h2>
+<ul>
+  <li><strong>Release host.</strong> The MSU host for the release files is not selected.</li>
+  <li><strong>Feedback hosting.</strong> The feedback service runs on Cloudflare. A move to an MSU server requires a decision from MSU IT.</li>
+  <li><strong>Lab computers.</strong> It is not known if campus lab computers permit a per-user install and update.</li>
+  <li><strong>Entitlements.</strong> It is not known if the notarized app requires additional entitlements to start the bundled agent. A test with the first signed build is necessary.</li>
+</ul>
+
+    </article>
+  </main>
+
+  <footer class="foot">
+    <span>AITG &middot; Montana State University</span>
+    <a class="mono" href="mailto:carson.gross@montana.edu">carson.gross@montana.edu</a>
+  </footer>
+</body>
+</html>

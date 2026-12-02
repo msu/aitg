@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="../gate.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proposal: Synced Sessions for CatChat - AITG</title>
+  <meta name="description" content="A proposal to sync CatChat sessions across CatChat Desktop, CatChat Mobile, and the web.">
+  <link rel="icon" href="../assets/wordmark.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#162960">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AITG">
+  <meta property="og:title" content="Proposal: Synced Sessions for CatChat">
+  <meta property="og:description" content="A proposal to sync CatChat sessions across CatChat Desktop, CatChat Mobile, and the web.">
+  <meta property="og:url" content="https://aitg.cs.montana.edu/lab/synced-sessions.html">
+  <meta property="og:image" content="https://aitg.cs.montana.edu/assets/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../essays/essays.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="../">
+      <img src="../assets/wordmark.svg" alt="" width="44" height="44">
+      <span class="brand-text">
+        <span class="brand-name">AITG</span>
+        <span class="brand-sub">AI Transformation Group</span>
+      </span>
+    </a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><i></i><i></i><i></i></button>
+    <nav id="site-nav" aria-label="Main" onclick="this.parentNode.classList.remove('open')">
+      <a href="../#work">Work</a>
+      <a href="../stories/">Stories</a>
+      <a href="../#lab">Lab</a>
+      <a href="../essays/">Essays</a>
+      <a href="../#about">About</a>
+    </nav>
+  </header>
+
+  <main id="main" class="essay band">
+    <p class="kicker"><a href="../#lab">// Lab</a></p>
+    <h1>Proposal: Synced Sessions for CatChat</h1>
+    <p class="byline">AITG &middot; 2026-12-02 &middot; Proposal, draft</p>
+    <article class="prose">
+
+<h2>Goal</h2>
+<p>A student starts a chat on one device and continues the same chat on a different device. For example, a student starts a study chat in CatChat Desktop on a campus computer, and later reads the answer in CatChat Mobile.</p>
+<p>The devices:</p>
+<ul>
+  <li>CatChat Desktop (macOS, Windows).</li>
+  <li>CatChat Mobile (iOS, Android).</li>
+  <li>The web: the CatChat Mobile web app in a browser.</li>
+</ul>
+<p>CatChat CLI can use the same sync later. This proposal does not include it.</p>
+
+<h2>Current State</h2>
+<ul>
+  <li>CatChat Desktop keeps each session in a file on the student computer, in <code>~/.catchat/sessions</code>. There is one folder for each project folder.</li>
+  <li>A session file is a list of entries, one JSON object on each line. Each entry has an <code>id</code> and a <code>parentId</code>. The entries make a tree. The app adds entries. It does not change or delete them.</li>
+  <li>A desktop session can use tools on local files: read, write, run commands, git.</li>
+  <li>CatChat Mobile is planned as chat only: the CatChat models, with no files or tools. Another developer owns it, and its design is not final.</li>
+  <li>No session data leaves the device now. Each device talks only to the CatChat models.</li>
+</ul>
+
+<h2>The Main Constraint: Tools Need the Files</h2>
+<p>A desktop chat can read and change files in a project folder. The phone and the browser do not have these files. So:</p>
+<ul>
+  <li>All devices can show a synced session, with the tool calls and their results.</li>
+  <li>On the phone or the web, the student can continue a session as a chat only. The model gets the history, but it cannot use tools.</li>
+  <li>A tool step runs only on the device that has the project folder.</li>
+</ul>
+<p>In a later phase, the phone can send a request to the desktop, and the desktop runs the tools. This requires that the desktop is on and connected. Refer to Phase 3.</p>
+
+<h2>Why the Session Format Makes Sync Simple</h2>
+<p>Sessions only grow, and each entry has an id. Thus, a merge of two copies is the union of their entries. No edit conflicts occur.</p>
+<figure class="diagram"><img src="img/sync-merge.svg" alt="Tree diagram. The desktop copy has entries a, b, c. The phone copy has entries a, b, d. After sync, all devices have a, b, and two branches from b: c and d."><figcaption>Figure 1. Two copies merge into one tree with two branches.</figcaption></figure>
+<ul>
+  <li>If two devices add a turn after the same entry, the result is two branches. The tree format supports branches now.</li>
+  <li>Each device shows the newest branch by time. The student can switch to the other branch.</li>
+  <li>The order in which entries arrive has no effect on the result.</li>
+</ul>
+<p>One change is necessary. The agent makes entry ids with 8 hex characters, unique in one file only. Two devices can make the same id. The sync layer must use ids that are unique on all devices, for example a full UUID, or the device id plus the entry id. This change requires a test with the current agent code.</p>
+
+<h2>Architecture</h2>
+<figure class="diagram"><img src="img/sync-architecture.svg" alt="Component diagram. CatChat Desktop, CatChat Mobile, and the web app each keep a local copy of sessions and an outbox. Each connects with HTTPS and a sign-in token to the sync service on MSU servers. The sync service stores sessions, entries, and deletes in an encrypted database."><figcaption>Figure 2. Synced sessions architecture.</figcaption></figure>
+
+<h3>Client</h3>
+<ul>
+  <li>Each device keeps a full local copy of the synced sessions. The app works with no network.</li>
+  <li>New entries go to an outbox. The app sends the outbox when the network is available.</li>
+  <li>The app gets new entries from the change feed, with a cursor. It polls, or it keeps one live connection while the app is open.</li>
+</ul>
+
+<h3>Sync service API (draft)</h3>
+<table>
+  <tr><th>Request</th><th>Function</th></tr>
+  <tr><td><code>GET /v1/changes?after=&lt;cursor&gt;</code></td><td>New sessions, entries, and deletes for the student, and the next cursor.</td></tr>
+  <tr><td><code>POST /v1/sessions/&lt;id&gt;/entries</code></td><td>Add a batch of entries. An entry with a known id is ignored, so a retry is safe.</td></tr>
+  <tr><td><code>PATCH /v1/sessions/&lt;id&gt;</code></td><td>Change the title or the archive flag.</td></tr>
+  <tr><td><code>DELETE /v1/sessions/&lt;id&gt;</code></td><td>Delete a session. The service keeps a delete record, so other devices delete it too.</td></tr>
+</table>
+<ul>
+  <li>The service gives each change a number in order, for each student. The cursor is the last number that the device has.</li>
+  <li>The service does not read or change the entry content. It stores it and sends it.</li>
+</ul>
+
+<h3>Data model (draft)</h3>
+<pre><code>sessions(id, netid, title, project_label, origin_device, created, updated, deleted)
+entries (session_id, entry_id, parent_id, seq, created, size, body)
+devices (id, netid, kind, name, last_seen)</code></pre>
+<ul>
+  <li><code>project_label</code> is a name only, for example "CSCI 132 Lab 4". The service does not store the local path.</li>
+  <li><code>body</code> is the entry JSON. Large tool results can go to object storage, with a key in the row.</li>
+</ul>
+
+<h2>What Syncs</h2>
+<p>Sync is opt-in. Each item below is a separate decision.</p>
+<ul>
+  <li>Proposed default: chats in the CatChat chats folder sync. Code projects do not sync until the student turns sync on for that project.</li>
+  <li>Messages, titles, and model changes sync.</li>
+  <li>Tool results can be large, for example a file that the agent read. The proposal is that results over a limit (for example 64 KB) sync as a short summary, with the note "Full result on &lt;device&gt;".</li>
+  <li>Files in the project folder do not sync. This is not a file sync system.</li>
+  <li>Sign-in tokens and settings with secrets never sync.</li>
+</ul>
+
+<h2>Security and Privacy</h2>
+<ul>
+  <li>Sync stores student chats on a server for the first time. Chats can hold FERPA data, for example grades, advising notes, and student work.</li>
+  <li>The service checks the CatChat sign-in token on each request, and gets the NetID from it. A student sees only their own sessions.</li>
+  <li>The database is encrypted at rest. All traffic uses HTTPS.</li>
+  <li>End-to-end encryption is possible. However, the web app then requires the key in the browser, and staff cannot recover a lost key. End-to-end encryption is not proposed for version 1.</li>
+  <li>The student can delete a session or all synced data. A delete removes the data from the server and from the other devices.</li>
+  <li>MSU sets a retention period for synced sessions that the student does not open.</li>
+</ul>
+
+<h2>Hosting Options</h2>
+<table>
+  <tr><th>Option</th><th>For</th><th>Against</th></tr>
+  <tr><td>A. MSU server: a small Node service and Postgres</td><td>MSU keeps control of the data. Fits the CatChat principle of MSU-run infrastructure.</td><td>MSU IT must run and back up a server.</td></tr>
+  <tr><td>B. Cloudflare Workers and D1 (as the feedback service)</td><td>Fast to build. No server to run.</td><td>Student chats are on a third-party service. Needs a FERPA review.</td></tr>
+  <tr><td>C. Device to device, no server</td><td>No stored data.</td><td>Both devices must be on at the same time. Does not work for the web app. Not proposed.</td></tr>
+</table>
+<p>Option A is proposed. The request handler is one pure function, as in the feedback service, so that it can run on option A or option B.</p>
+
+<h2>Phases</h2>
+<ol>
+  <li><strong>Read on all devices.</strong> Desktop sends its synced sessions. Mobile and web show them, read only.</li>
+  <li><strong>Continue as chat.</strong> Mobile and web add chat turns. Desktop gets them, and the student continues there with tools.</li>
+  <li><strong>Remote tools (speculative).</strong> The phone sends a request to the desktop of the same student. The desktop runs the tools and sends the entries back through the sync service. The desktop must be on, and the student must approve this per project.</li>
+</ol>
+
+<h2>Open Questions</h2>
+<ul>
+  <li><strong>Token validation.</strong> It is not known if an MSU service can validate a CatChat sign-in token. The CatChat team must confirm this.</li>
+  <li><strong>Hosting.</strong> The choice between an MSU server and Cloudflare requires a decision from MSU IT and a FERPA review.</li>
+  <li><strong>Mobile client.</strong> The local storage and the sign-in method of CatChat Mobile are the decision of the CatChat Mobile developer.</li>
+  <li><strong>Default scope.</strong> The set of sessions that sync by default is visible to students. It requires a separate product decision.</li>
+  <li><strong>Size limit.</strong> The size limit for synced tool results is not set.</li>
+  <li><strong>CatChat CLI.</strong> The addition of CatChat CLI to the sync is not in scope for this proposal. It is a possible later step.</li>
+</ul>
+
+    </article>
+  </main>
+
+  <footer class="foot">
+    <span>AITG &middot; Montana State University</span>
+    <a class="mono" href="mailto:carson.gross@montana.edu">carson.gross@montana.edu</a>
+  </footer>
+</body>
+</html>

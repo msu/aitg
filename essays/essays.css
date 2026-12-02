@@ -33,3 +33,8 @@
 }
 
 .essays-h1 { font-weight: 600; font-size: 28px; margin: 0 0 8px; color: var(--ink); }
+
+/* A diagram on a lab page (lab/img, made by lab/diagrams.py). */
+.prose figure.diagram { margin: 0 0 1.4em; }
+.prose figure.diagram img { display: block; width: 100%; border: 1px solid var(--line); }
+.prose figure.diagram figcaption { font: 400 14px var(--sans); color: var(--muted); margin-top: 6px; }
