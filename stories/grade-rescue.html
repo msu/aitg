@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="stories.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <a class="brand" href="../">
       <img src="../assets/wordmark.svg" alt="" width="44" height="44">
@@ -34,8 +35,8 @@
         <span class="brand-sub">AI Transformation Group</span>
       </span>
     </a>
-    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><i></i><i></i><i></i></button>
-    <nav onclick="this.parentNode.classList.remove('open')">
+    <button class="menu-btn" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><i></i><i></i><i></i></button>
+    <nav id="site-nav" aria-label="Main" onclick="this.parentNode.classList.remove('open')">
       <a href="../#work">Work</a>
       <a href="./">Stories</a>
       <a href="../#lab">Lab</a>
@@ -44,7 +45,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="s-hero">
       <p class="kicker"><a href="./">// Stories</a> &middot; 02</p>
       <h1>Grade <span class="gold">rescue</span></h1>
@@ -60,8 +61,15 @@
 
       <!-- 1. Which class needs attention. -->
       <div class="step">
-        <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">01</p>
+          <h2>Alex sees the problem early</h2>
+          <p>Alex clicks "My grades". The agent reads all four classes and names the one that needs attention, and the reason.</p>
+          <p>It is the first week of November. There is still time to fix it.</p>
+        </div>
+        <figure class="window" aria-label="App mockup: Alex sees the problem early">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="app">
             <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Classes</span><span class="user">Alex Rivera</span></div>
             <div class="app-body">
@@ -89,19 +97,19 @@
             </div>
           </div>
         </figure>
-        <div class="step-text">
-          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
-          <p class="idx-label">01</p>
-          <h2>Alex sees the problem early</h2>
-          <p>Alex clicks "My grades". The agent reads all four classes and names the one that needs attention, and the reason.</p>
-          <p>It is the first week of November. There is still time to fix it.</p>
-        </div>
       </div>
 
       <!-- 2. The scores Alex needs. -->
       <div class="step">
-        <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">02</p>
+          <h2>A clear target, with the math shown</h2>
+          <p>The agent reads the point values and the grade weights, and it calculates with a small script. It states each assumption.</p>
+          <p>Where the syllabus does not answer, the agent says so and sends Alex to the instructor.</p>
+        </div>
+        <figure class="window" aria-label="App mockup: A clear target, with the math shown">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="app">
             <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Class: PHSX 222</span><span class="user">Alex Rivera</span></div>
             <div class="app-main">
@@ -127,19 +135,19 @@
             </div>
           </div>
         </figure>
-        <div class="step-text">
-          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
-          <p class="idx-label">02</p>
-          <h2>A clear target, with the math shown</h2>
-          <p>The agent reads the point values and the grade weights, and it calculates with a small script. It states each assumption.</p>
-          <p>Where the syllabus does not answer, the agent says so and sends Alex to the instructor.</p>
-        </div>
       </div>
 
       <!-- 3. The study plan. -->
       <div class="step">
-        <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">03</p>
+          <h2>A plan that fits the class schedule</h2>
+          <p>The plan follows the syllabus: the late work first, then the labs and homework that are due, then each chapter on Exam 3.</p>
+          <p>The class helper makes the practice quizzes from the lecture notes.</p>
+        </div>
+        <figure class="window" aria-label="App mockup: A plan that fits the class schedule">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="app">
             <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Class: PHSX 222</span><span class="user">Alex Rivera</span></div>
             <div class="app-main">
@@ -163,19 +171,19 @@
             </div>
           </div>
         </figure>
-        <div class="step-text">
-          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
-          <p class="idx-label">03</p>
-          <h2>A plan that fits the class schedule</h2>
-          <p>The plan follows the syllabus: the late work first, then the labs and homework that are due, then each chapter on Exam 3.</p>
-          <p>The class helper makes the practice quizzes from the lecture notes.</p>
-        </div>
       </div>
 
       <!-- 4. Booking office hours. -->
       <div class="step">
-        <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">04</p>
+          <h2>Office hours, with the question ready</h2>
+          <p>The agent finds an open slot and writes the note in Alex's words. Alex decides what to share, and approves the booking.</p>
+          <p>Students who need office hours most often do not go. This step makes it easy to go.</p>
+        </div>
+        <figure class="window" aria-label="App mockup: Office hours, with the question ready">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="app">
             <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Class: PHSX 222</span><span class="user">Alex Rivera</span></div>
             <div class="app-main">
@@ -198,19 +206,18 @@
             </div>
           </div>
         </figure>
-        <div class="step-text">
-          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
-          <p class="idx-label">04</p>
-          <h2>Office hours, with the question ready</h2>
-          <p>The agent finds an open slot and writes the note in Alex's words. Alex decides what to share, and approves the booking.</p>
-          <p>Students who need office hours most often do not go. This step makes it easy to go.</p>
-        </div>
       </div>
 
       <!-- 5. The instructor side. -->
       <div class="step">
-        <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
+        <div class="step-text">
+          <p class="who"><span class="avatar gold">CW</span> Dr. Wu &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">05</p>
+          <h2>The instructor is ready before the meeting</h2>
+          <p>Dr. Wu sees the question and only the data that Alex chose to share. Dr. Wu answers the late-work question before the meeting, so the meeting is about physics.</p>
+        </div>
+        <figure class="window" aria-label="App mockup: The instructor is ready before the meeting">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="app">
             <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Office hours</span><span class="user">Dr. Chen Wu</span></div>
             <div class="app-body">
@@ -237,12 +244,6 @@
             </div>
           </div>
         </figure>
-        <div class="step-text">
-          <p class="who"><span class="avatar gold">CW</span> Dr. Wu &middot; <span class="mock">Concept</span></p>
-          <p class="idx-label">05</p>
-          <h2>The instructor is ready before the meeting</h2>
-          <p>Dr. Wu sees the question and only the data that Alex chose to share. Dr. Wu answers the late-work question before the meeting, so the meeting is about physics.</p>
-        </div>
       </div>
     </section>
 

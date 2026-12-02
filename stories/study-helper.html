@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="stories.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <a class="brand" href="../">
       <img src="../assets/wordmark.svg" alt="" width="44" height="44">
@@ -34,8 +35,8 @@
         <span class="brand-sub">AI Transformation Group</span>
       </span>
     </a>
-    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><i></i><i></i><i></i></button>
-    <nav onclick="this.parentNode.classList.remove('open')">
+    <button class="menu-btn" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><i></i><i></i><i></i></button>
+    <nav id="site-nav" aria-label="Main" onclick="this.parentNode.classList.remove('open')">
       <a href="../#work">Work</a>
       <a href="./">Stories</a>
       <a href="../#lab">Lab</a>
@@ -44,7 +45,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="s-hero">
       <p class="kicker"><a href="./">// Stories</a> &middot; 03</p>
       <h1>A study helper <span class="gold">with limits</span></h1>
@@ -60,10 +61,6 @@
 
       <!-- 1. The helper teaches this week's topic (real screen). -->
       <div class="step">
-        <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
-          <img src="../assets/desktop-screen-shots/03-class-chat.jpg" alt="The CSCI 305 class chat: an explanation of environments from the lecture notes, and a practice question" loading="lazy">
-        </figure>
         <div class="step-text">
           <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="real">App</span></p>
           <p class="idx-label">01</p>
@@ -71,12 +68,22 @@
           <p>Alex clicks "This week's topic". The helper explains environments with the lecture notes and the reading from the syllabus, not with a random web page.</p>
           <p>Then it asks practice questions, one at a time.</p>
         </div>
+        <figure class="window" aria-label="App screenshot: The helper teaches from the class notes">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="../assets/desktop-screen-shots/03-class-chat.jpg" alt="The CSCI 305 class chat: an explanation of environments from the lecture notes, and a practice question" loading="lazy">
+        </figure>
       </div>
 
       <!-- 2. Quiz on closures. -->
       <div class="step">
-        <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">02</p>
+          <h2>A practice quiz the night before</h2>
+          <p>The helper knows that Quiz 5 is tomorrow and what it covers. When Alex makes a mistake, the helper explains with the example from the notes and gives a new question.</p>
+        </div>
+        <figure class="window" aria-label="App mockup: A practice quiz the night before">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="app">
             <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Class: CSCI 305</span><span class="user">Alex Rivera</span></div>
             <div class="app-main">
@@ -100,18 +107,19 @@
             </div>
           </div>
         </figure>
-        <div class="step-text">
-          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
-          <p class="idx-label">02</p>
-          <h2>A practice quiz the night before</h2>
-          <p>The helper knows that Quiz 5 is tomorrow and what it covers. When Alex makes a mistake, the helper explains with the example from the notes and gives a new question.</p>
-        </div>
       </div>
 
       <!-- 3. The helper says no. -->
       <div class="step">
-        <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">03</p>
+          <h2>The helper follows the class policy</h2>
+          <p>Dr. Hale writes the AI policy in the syllabus. The helper quotes it, and it does not write graded work.</p>
+          <p>It does not stop at "no". It breaks the problem into steps that Alex can do.</p>
+        </div>
+        <figure class="window" aria-label="App mockup: The helper follows the class policy">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="app">
             <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Class: CSCI 305</span><span class="user">Alex Rivera</span></div>
             <div class="app-main">
@@ -131,19 +139,19 @@
             </div>
           </div>
         </figure>
-        <div class="step-text">
-          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
-          <p class="idx-label">03</p>
-          <h2>The helper follows the class policy</h2>
-          <p>Dr. Hale writes the AI policy in the syllabus. The helper quotes it, and it does not write graded work.</p>
-          <p>It does not stop at "no". It breaks the problem into steps that Alex can do.</p>
-        </div>
       </div>
 
       <!-- 4. Hints on Alex's own code. -->
       <div class="step">
-        <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">04</p>
+          <h2>Hints, not fixes</h2>
+          <p>Alex finds a bug in their own interpreter. The helper points to the line and asks a question. It gives a test that connects to the closures quiz.</p>
+          <p>Alex finds the fix, and Alex writes it.</p>
+        </div>
+        <figure class="window" aria-label="App mockup: Hints, not fixes">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="app">
             <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Class: CSCI 305</span><span class="user">Alex Rivera</span></div>
             <div class="app-main">
@@ -164,19 +172,19 @@
             </div>
           </div>
         </figure>
-        <div class="step-text">
-          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
-          <p class="idx-label">04</p>
-          <h2>Hints, not fixes</h2>
-          <p>Alex finds a bug in their own interpreter. The helper points to the line and asks a question. It gives a test that connects to the closures quiz.</p>
-          <p>Alex finds the fix, and Alex writes it.</p>
-        </div>
       </div>
 
       <!-- 5. The AI use note. -->
       <div class="step">
-        <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">05</p>
+          <h2>An honest record of the help</h2>
+          <p>The helper writes a short note of the help that Alex got. Alex reads it and adds it to the submission.</p>
+          <p>Dr. Hale sees how Alex used AI, and Alex has a record that shows the work is their own.</p>
+        </div>
+        <figure class="window" aria-label="App mockup: An honest record of the help">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="app">
             <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Class: CSCI 305</span><span class="user">Alex Rivera</span></div>
             <div class="app-main">
@@ -196,13 +204,6 @@
             </div>
           </div>
         </figure>
-        <div class="step-text">
-          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
-          <p class="idx-label">05</p>
-          <h2>An honest record of the help</h2>
-          <p>The helper writes a short note of the help that Alex got. Alex reads it and adds it to the submission.</p>
-          <p>Dr. Hale sees how Alex used AI, and Alex has a record that shows the work is their own.</p>
-        </div>
       </div>
     </section>
 

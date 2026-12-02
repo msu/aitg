@@ -216,3 +216,11 @@ h1 .gold { color: var(--blue); background: var(--gold); padding: 0 0.12em; -webk
 
 /* Two plain bands in a row have the same background: one gap between them, not two. */
 .band:not(.alt) + .band:not(.alt) { padding-top: 0; }
+
+/* Keyboard focus: a clear outline on every link and button. */
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.foot :focus-visible { outline-color: var(--gold); }
+/* Skip link: hidden until it has focus. */
+.skip { position: absolute; left: 8px; top: -100px; z-index: 10; background: var(--blue); color: #fff; padding: 8px 14px; font: 600 14px var(--mono); }
+.skip:focus { top: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

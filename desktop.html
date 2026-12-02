@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="desktop.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <a class="brand" href="./">
       <img src="assets/wordmark.svg" alt="" width="44" height="44">
@@ -33,8 +34,8 @@
         <span class="brand-sub">AI Transformation Group</span>
       </span>
     </a>
-    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><i></i><i></i><i></i></button>
-    <nav onclick="this.parentNode.classList.remove('open')">
+    <button class="menu-btn" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><i></i><i></i><i></i></button>
+    <nav id="site-nav" aria-label="Main" onclick="this.parentNode.classList.remove('open')">
       <a href="./#work">Work</a>
       <a href="stories/">Stories</a>
       <a href="./#lab">Lab</a>
@@ -43,7 +44,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="m-hero d-hero">
       <div class="m-hero-text">
         <p class="kicker">// Vision &middot; demo mode</p>
@@ -52,7 +53,7 @@
         <p class="note">CatChat Desktop ships today as an AI coding agent. The student features on this page run in demo mode with mock data.</p>
       </div>
       <figure class="window">
-        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <img src="assets/desktop-screen-shots/02-classes.jpg" alt="The Classes view: four classes with grades and the work due in the next two weeks" loading="lazy">
       </figure>
     </section>
@@ -60,7 +61,7 @@
     <section class="band">
       <div class="feature">
         <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <img src="assets/desktop-screen-shots/01-advising.jpg" alt="Advising: the advising tasks and a plan for Spring 2027 sent to the advisor" loading="lazy">
         </figure>
         <div class="feature-text">
@@ -72,7 +73,7 @@
 
       <div class="feature flip">
         <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <img src="assets/desktop-screen-shots/02-classes.jpg" alt="The Classes view: four classes with grades and the work due in the next two weeks" loading="lazy">
         </figure>
         <div class="feature-text">
@@ -84,7 +85,7 @@
 
       <div class="feature">
         <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <img src="assets/desktop-screen-shots/03-class-chat.jpg" alt="A CSCI 305 class chat: an explanation from the lecture notes and a practice quiz" loading="lazy">
         </figure>
         <div class="feature-text">
@@ -96,7 +97,7 @@
 
       <div class="feature flip">
         <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <img src="assets/desktop-screen-shots/04-account.jpg" alt="The account panel: the advisor, department chair, dean, university events, and the account balance" loading="lazy">
         </figure>
         <div class="feature-text">

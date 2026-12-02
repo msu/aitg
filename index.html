@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <a class="brand" href="./">
       <img src="assets/wordmark.svg" alt="" width="44" height="44">
@@ -34,8 +35,8 @@
         <span class="brand-sub">AI Transformation Group</span>
       </span>
     </a>
-    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><i></i><i></i><i></i></button>
-    <nav onclick="this.parentNode.classList.remove('open')">
+    <button class="menu-btn" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><i></i><i></i><i></i></button>
+    <nav id="site-nav" aria-label="Main" onclick="this.parentNode.classList.remove('open')">
       <a href="#work">Work</a>
       <a href="stories/">Stories</a>
       <a href="#lab">Lab</a>
@@ -44,7 +45,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
       <div class="hero-text">
         <h1>Transforming Education @ <span class="gold">MSU</span> with AI Tools &amp; Infrastructure</h1>
@@ -65,7 +66,7 @@
       <div class="cards">
         <article class="card">
           <div class="art art-term" aria-hidden="true">
-            <div class="bar"><i></i><i></i><i></i></div>
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
             <pre>$ catatui
 &gt; fix the failing test
   read  test/app.test.ts
@@ -80,7 +81,7 @@
         </article>
         <article class="card">
           <div class="art art-desk" aria-hidden="true">
-            <div class="bar"><i></i><i></i><i></i></div>
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="win"><span class="side"></span><span class="main"><b></b><b></b><b class="s"></b></span><span class="panel"></span></div>
             <img src="assets/catchat-logo.svg" alt="">
           </div>

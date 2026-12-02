@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <a class="brand" href="./">
       <img src="assets/wordmark.svg" alt="" width="44" height="44">
@@ -32,8 +33,8 @@
         <span class="brand-sub">AI Transformation Group</span>
       </span>
     </a>
-    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><i></i><i></i><i></i></button>
-    <nav onclick="this.parentNode.classList.remove('open')">
+    <button class="menu-btn" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><i></i><i></i><i></i></button>
+    <nav id="site-nav" aria-label="Main" onclick="this.parentNode.classList.remove('open')">
       <a href="./#work">Work</a>
       <a href="stories/">Stories</a>
       <a href="./#lab">Lab</a>
@@ -42,7 +43,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="m-hero">
       <div class="m-hero-text">
         <p class="kicker">// Concept &middot; in progress</p>

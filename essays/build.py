@@ -62,6 +62,7 @@ HEAD = """<!doctype html>
   <link rel="stylesheet" href="essays.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <a class="brand" href="../">
       <img src="../assets/wordmark.svg" alt="" width="44" height="44">
@@ -70,8 +71,8 @@ HEAD = """<!doctype html>
         <span class="brand-sub">AI Transformation Group</span>
       </span>
     </a>
-    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><i></i><i></i><i></i></button>
-    <nav onclick="this.parentNode.classList.remove('open')">
+    <button class="menu-btn" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><i></i><i></i><i></i></button>
+    <nav id="site-nav" aria-label="Main" onclick="this.parentNode.classList.remove('open')">
       <a href="../#work">Work</a>
       <a href="../stories/">Stories</a>
       <a href="../#lab">Lab</a>
@@ -96,7 +97,7 @@ for slug in ESSAYS:
     e = lambda s: html.escape(s, quote=True)
     page = HEAD.format(title=e(title), desc=e(desc), canonical=f"https://htmx.org/essays/{slug}/", page=f"{slug}.html")
     page += f"""
-  <main class="essay band">
+  <main id="main" class="essay band">
     <p class="kicker"><a href="./">// Essays</a></p>
     <h1>{e(title)}</h1>
     <p class="byline">Carson Gross &middot; {date} &middot; First published on <a href="https://htmx.org/essays/{slug}/">htmx.org</a></p>
@@ -111,7 +112,7 @@ rows.sort(reverse=True)
 items = "\n".join(f"""      <li><a href="{s}.html"><span class="date">{d}</span><span class="title">{html.escape(t)}</span><span class="note">{html.escape(desc)}</span></a></li>""" for d, s, t, desc in rows)
 index = HEAD.format(title="Essays", desc="Essays by Carson Gross on AI, software, and the university.",
                     canonical="https://aitg.cs.montana.edu/essays/", page="") + f"""
-  <main class="band essays-index">
+  <main id="main" class="band essays-index">
     <h1 class="essays-h1"><span class="idx">//</span> Essays</h1>
     <p class="section-lede">Essays on AI, software, and the university, by Carson Gross. First published on <a href="https://htmx.org/essays/">htmx.org</a>.</p>
     <ul class="log">

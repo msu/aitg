@@ -17,7 +17,8 @@
 /* A step: a label for the actor, then the frame and the text. */
 .step { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; padding: 40px 0; border-bottom: 1px solid var(--line); }
 .step:last-child { border-bottom: 0; }
-.step .window { max-width: none; }
+.step .window { max-width: none; grid-column: 1; grid-row: 1; }
+.step .step-text { grid-column: 2; grid-row: 1; }
 .step-text h2 { font-size: 26px; color: var(--blue); margin-bottom: 10px; }
 .step-text p { color: var(--muted); margin: 0 0 12px; }
 .who { display: inline-flex; align-items: center; gap: 8px; font: 400 13px var(--mono); color: var(--muted); margin-bottom: 10px; }
@@ -89,7 +90,7 @@
 
 @media (max-width: 860px) {
   .step { grid-template-columns: 1fr; }
-  .step-text { order: -1; }
+  .step .window, .step .step-text { grid-column: 1; grid-row: auto; }
   .app-body { grid-template-columns: 1fr; }
   .app-side { display: none; }
   .app-body { min-height: 0; }

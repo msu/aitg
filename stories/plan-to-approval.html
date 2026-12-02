@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="stories.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <a class="brand" href="../">
       <img src="../assets/wordmark.svg" alt="" width="44" height="44">
@@ -34,8 +35,8 @@
         <span class="brand-sub">AI Transformation Group</span>
       </span>
     </a>
-    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><i></i><i></i><i></i></button>
-    <nav onclick="this.parentNode.classList.remove('open')">
+    <button class="menu-btn" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><i></i><i></i><i></i></button>
+    <nav id="site-nav" aria-label="Main" onclick="this.parentNode.classList.remove('open')">
       <a href="../#work">Work</a>
       <a href="./">Stories</a>
       <a href="../#lab">Lab</a>
@@ -44,7 +45,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="s-hero">
       <p class="kicker"><a href="./">// Stories</a> &middot; 01</p>
       <h1>Plan to <span class="gold">approval</span></h1>
@@ -60,10 +61,6 @@
 
       <!-- 1. The student builds and sends the plan (real screen). -->
       <div class="step">
-        <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
-          <img src="../assets/desktop-screen-shots/01-advising.jpg" alt="The plan card: Spring 2027, five classes, 15 credits, a note to Dr. Sam Lee, and a confirmation number" loading="lazy">
-        </figure>
         <div class="step-text">
           <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="real">App</span></p>
           <p class="idx-label">01</p>
@@ -71,12 +68,22 @@
           <p>Alex clicks "Plan next semester". The agent reads the transcript, the degree requirements, and the Spring 2027 sections, and it builds a 15-credit plan with Alex.</p>
           <p>Alex adds two questions for the advisor and approves the send. The agent cannot send the plan without that approval.</p>
         </div>
+        <figure class="window" aria-label="App screenshot: Alex builds a plan and sends it">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="../assets/desktop-screen-shots/01-advising.jpg" alt="The plan card: Spring 2027, five classes, 15 credits, a note to Dr. Sam Lee, and a confirmation number" loading="lazy">
+        </figure>
       </div>
 
       <!-- 2. The advisor's queue (concept). -->
       <div class="step">
-        <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
+        <div class="step-text">
+          <p class="who"><span class="avatar gold">SL</span> Dr. Lee &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">02</p>
+          <h2>The plan arrives in the advisor's queue</h2>
+          <p>Before Dr. Lee opens a plan, the agent checks it against the degree audit, the prerequisites, and the seats. The queue shows which plans need attention.</p>
+        </div>
+        <figure class="window" aria-label="App mockup: The plan arrives in the advisor's queue">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="app">
             <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Advising queue</span><span class="user">Dr. Sam Lee</span></div>
             <div class="app-body">
@@ -100,18 +107,19 @@
             </div>
           </div>
         </figure>
-        <div class="step-text">
-          <p class="who"><span class="avatar gold">SL</span> Dr. Lee &middot; <span class="mock">Concept</span></p>
-          <p class="idx-label">02</p>
-          <h2>The plan arrives in the advisor's queue</h2>
-          <p>Before Dr. Lee opens a plan, the agent checks it against the degree audit, the prerequisites, and the seats. The queue shows which plans need attention.</p>
-        </div>
       </div>
 
       <!-- 3. The review (concept). -->
       <div class="step">
-        <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
+        <div class="step-text">
+          <p class="who"><span class="avatar gold">SL</span> Dr. Lee &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">03</p>
+          <h2>The advisor reviews with the facts in front of them</h2>
+          <p>The agent shows its checks and drafts an answer to each question, with the source. Dr. Lee reads the drafts and edits them where necessary.</p>
+          <p>The advisor spends the time on the student, not on the checks.</p>
+        </div>
+        <figure class="window" aria-label="App mockup: The advisor reviews with the facts in front of them">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="app">
             <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Alex Rivera</span><span class="user">Dr. Sam Lee</span></div>
             <div class="app-main">
@@ -139,19 +147,18 @@
             </div>
           </div>
         </figure>
-        <div class="step-text">
-          <p class="who"><span class="avatar gold">SL</span> Dr. Lee &middot; <span class="mock">Concept</span></p>
-          <p class="idx-label">03</p>
-          <h2>The advisor reviews with the facts in front of them</h2>
-          <p>The agent shows its checks and drafts an answer to each question, with the source. Dr. Lee reads the drafts and edits them where necessary.</p>
-          <p>The advisor spends the time on the student, not on the checks.</p>
-        </div>
       </div>
 
       <!-- 4. The approval (concept). -->
       <div class="step">
-        <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
+        <div class="step-text">
+          <p class="who"><span class="avatar gold">SL</span> Dr. Lee &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">04</p>
+          <h2>The advisor approves and releases the hold</h2>
+          <p>Dr. Lee approves in one sentence. The agent shows each action before it does it, and Dr. Lee confirms. The hold release is in the same step, so the student does not wait for a second office.</p>
+        </div>
+        <figure class="window" aria-label="App mockup: The advisor approves and releases the hold">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="app">
             <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Alex Rivera</span><span class="user">Dr. Sam Lee</span></div>
             <div class="app-main">
@@ -171,18 +178,18 @@
             </div>
           </div>
         </figure>
-        <div class="step-text">
-          <p class="who"><span class="avatar gold">SL</span> Dr. Lee &middot; <span class="mock">Concept</span></p>
-          <p class="idx-label">04</p>
-          <h2>The advisor approves and releases the hold</h2>
-          <p>Dr. Lee approves in one sentence. The agent shows each action before it does it, and Dr. Lee confirms. The hold release is in the same step, so the student does not wait for a second office.</p>
-        </div>
       </div>
 
       <!-- 5. The student gets the reply (concept). -->
       <div class="step">
-        <figure class="window">
-          <div class="bar"><i></i><i></i><i></i></div>
+        <div class="step-text">
+          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
+          <p class="idx-label">05</p>
+          <h2>Alex gets the answer and gets ready to register</h2>
+          <p>The approval arrives in the same chat as the plan, with the advisor's answers and note. The agent offers the next step: a reminder and a registration cart.</p>
+        </div>
+        <figure class="window" aria-label="App mockup: Alex gets the answer and gets ready to register">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="app">
             <div class="app-top"><img src="../assets/catchat-logo.svg" alt=""><span class="name">catai</span><span class="view">Advising</span><span class="user">Alex Rivera</span></div>
             <div class="app-main">
@@ -209,12 +216,6 @@
             </div>
           </div>
         </figure>
-        <div class="step-text">
-          <p class="who"><span class="avatar">AR</span> Alex &middot; <span class="mock">Concept</span></p>
-          <p class="idx-label">05</p>
-          <h2>Alex gets the answer and gets ready to register</h2>
-          <p>The approval arrives in the same chat as the plan, with the advisor's answers and note. The agent offers the next step: a reminder and a registration cart.</p>
-        </div>
       </div>
     </section>
 
