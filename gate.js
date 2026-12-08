@@ -4,6 +4,8 @@
 // If the check fails (no network, blocked, or slow), the page shows.
 // The MSU networks (AS13476) come from public IP databases. TODO: confirm the list with CS IT.
 (function () {
+  // Off: the gate is disabled (2026-12-08). Remove this line to turn it on again.
+  return;
   var TARGET = "https://www.gsoc.montana.edu/";
   var NETS = [["153.90.0.0", 16], ["192.31.215.0", 24], ["192.105.205.0", 24]];
   if (location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1") return;
