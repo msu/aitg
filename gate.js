@@ -7,6 +7,9 @@
   var TARGET = "https://www.gsoc.montana.edu/";
   var NETS = [["153.90.0.0", 16], ["192.31.215.0", 24], ["192.105.205.0", 24]];
   if (location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1") return;
+  // All visitors go to the GSoC site (2026-12-09). Remove the next 2 lines to use the campus check again.
+  location.replace(TARGET);
+  return;
   // Bypass: "?campus=1" marks this browser session as on campus. A split-tunnel VPN sends the IP check
   // through the home network, so VPN users need this link.
   var bypass = /(^|[?&])campus=1(&|$)/.test(location.search);
