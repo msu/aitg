@@ -123,13 +123,13 @@
       '<div class="mark" aria-hidden="true"><img src="/assets/wordmark.svg" alt=""></div>' +
       '<p class="line" aria-hidden="true"></p>' +
       '<form><label for="aitg-pw" class="sr">Password</label>' +
-      '<input id="aitg-pw" type="password" placeholder="speak the word" autocomplete="current-password" spellcheck="false">' +
+      '<input id="aitg-pw" type="password" placeholder="enter password" autocomplete="current-password" spellcheck="false">' +
       '<button type="submit" aria-label="Enter">&#8594;</button></form>' +
       '<p class="err" role="alert"></p>' +
-      '<p class="contact">seeking entry? <a href="mailto:' + EMAIL + '?subject=AITG">' + EMAIL + '</a></p>';
+      '<p class="contact"><a href="mailto:' + EMAIL + '?subject=AITG">contact</a></p>';
     document.body.appendChild(lock);
     dust(lock.querySelector("canvas"));
-    type(lock.querySelector(".line"), "something is being built here.");
+    type(lock.querySelector(".line"), "building the future of AI @ MSU");
     var input = lock.querySelector("input");
     var err = lock.querySelector(".err");
     setTimeout(function () { input.focus(); }, 2700);
